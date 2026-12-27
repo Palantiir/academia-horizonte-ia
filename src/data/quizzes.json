@@ -1,0 +1,2104 @@
+{
+  "passingScoreDefault": 70,
+  "weeklyQuizzes": [
+    {
+      "id": "quiz-sem-01",
+      "type": "weekly",
+      "weekNumber": 1,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 01 — Fundamentos de RAG e Busca Híbrida",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w01-q1",
+          "question": "Na Empresa Horizonte, um vendedor cola um manual inteiro de 200 páginas no chat (context window) para tirar uma dúvida sobre uma regra da página 110. Qual problema clássico ocorre?",
+          "options": [
+            "O modelo foca no começo e no fim e perde precisão no meio (Lost in the Middle).",
+            "O banco de dados apaga automaticamente as páginas pares do arquivo.",
+            "A IA traduz o manual para inglês antes de responder.",
+            "O modelo trava apenas se o texto tiver menos de 500 letras."
+          ],
+          "correctIndex": 0,
+          "explanation": "Em textos muito longos, LLMs sofrem do fenômeno 'Lost in the Middle': dão mais atenção ao início e ao fim e perdem detalhes no miolo, além de ficarem mais lentos e caros."
+        },
+        {
+          "id": "w01-q2",
+          "question": "Em um sistema RAG, a IA errou o prazo de garantia. Ao investigar, você vê que o buscador encontrou a página CERTA do manual, mas a IA interpretou errado e inventou outro número. Onde foi a falha?",
+          "options": [
+            "Na etapa de fatiar o documento (Chunking).",
+            "Na etapa de escrever a resposta final (Generation).",
+            "No índice HNSW do banco de dados.",
+            "No crachá JWT do usuário."
+          ],
+          "correctIndex": 1,
+          "explanation": "O RAG tem duas etapas: Busca (Retrieval) e Resposta (Generation). Se a página certa chegou até a IA e mesmo assim ela inventou um número, o erro foi na etapa de Geração."
+        },
+        {
+          "id": "w01-q3",
+          "question": "Ao importar um PDF de tabela de preços com corte seco a cada 500 letras (chunking ingênuo), o nome do produto ficou num pedaço e o preço em outro. Qual técnica resolve isso?",
+          "options": [
+            "Aumentar o preço da assinatura da API.",
+            "Leitura respeitando o layout da página (Parsing estruturado, como Docling).",
+            "Transformar o PDF em imagem em preto e branco.",
+            "Remover todas as tabelas antes de salvar."
+          ],
+          "correctIndex": 1,
+          "explanation": "O parsing estruturado identifica títulos, colunas e tabelas, mantendo linhas inteiras ligadas aos seus cabeçalhos."
+        },
+        {
+          "id": "w01-q4",
+          "question": "Um pedaço solto de relatório diz apenas: 'O faturamento cresceu 12% no trimestre'. O que a técnica Contextual Retrieval faz antes de salvar esse pedaço no banco?",
+          "options": [
+            "Apaga os números para economizar espaço.",
+            "Adiciona uma etiqueta curta dizendo a origem, a empresa e o tema daquele trecho.",
+            "Repete a mesma frase 10 vezes seguidas.",
+            "Converte o texto em áudio automaticamente."
+          ],
+          "correctIndex": 1,
+          "explanation": "Contextual Retrieval cola um mini-resumo de contexto no topo de cada chunk para que ele faça sentido completo mesmo lido isoladamente."
+        },
+        {
+          "id": "w01-q5",
+          "question": "Em qual pergunta abaixo a busca por palavra exata (Busca Lexical / BM25) tende a vencer a busca por significado parecido (Vetorial)?",
+          "options": [
+            "Quais benefícios melhoram a qualidade de vida dos funcionários?",
+            "Qual é o preço de tabela da peça com código ALU-902?",
+            "Me explique ideias parecidas com sustentabilidade na fábrica.",
+            "Qual a filosofia de atendimento da Empresa Horizonte?"
+          ],
+          "correctIndex": 1,
+          "explanation": "Códigos exatos como ALU-902 ou números de nota fiscal não têm 'sinônimos semânticos'; a busca lexical (BM25/tsvector) acha a correspondência exata com muito mais precisão."
+        },
+        {
+          "id": "w01-q6",
+          "question": "O manual usa 'rescisão', mas o funcionário busca 'regras de demissão'. O que permite à busca vetorial encontrar o trecho certo?",
+          "options": [
+            "A representação de textos com significado parecido em coordenadas próximas (embeddings).",
+            "Um dicionário manual escrito pelo estagiário.",
+            "A busca exata letra por letra (BM25).",
+            "A ordenação alfabética do arquivo."
+          ],
+          "correctIndex": 0,
+          "explanation": "Embeddings transformam significados parecidos em vetores próximos no espaço matemático, conectando sinônimos como 'rescisão' e 'demissão'."
+        },
+        {
+          "id": "w01-q7",
+          "question": "Após disparar busca vetorial e busca BM25 juntas (busca híbrida), qual é o papel da fórmula RRF (Reciprocal Rank Fusion)?",
+          "options": [
+            "Apagar metade dos documentos do banco.",
+            "Combinar as posições das duas listas em um único ranking justo.",
+            "Criptografar os nomes dos clientes.",
+            "Treinar um novo modelo de linguagem."
+          ],
+          "correctIndex": 1,
+          "explanation": "A RRF funde rankings vindos de sistemas com escalas diferentes (similaridade cosseno vs. score BM25) premiando documentos bem posicionados em ambas as listas."
+        },
+        {
+          "id": "w01-q8",
+          "question": "Como o 'juiz final' (Reranking com Cross-Encoder) deve ser aplicado em uma base corporativa com 500 mil pedaços de texto?",
+          "options": [
+            "Sobre todos os 500 mil pedaços a cada pergunta.",
+            "Apenas sobre os poucos candidatos do topo (ex.: top-20) trazidos pela busca híbrida.",
+            "Somente antes de fatiar os PDFs.",
+            "Apenas depois que a IA já respondeu ao cliente."
+          ],
+          "correctIndex": 1,
+          "explanation": "Cross-encoders são muito precisos, mas mais lentos; por isso rodam só sobre o pequeno conjunto de candidatos do topo recuperado pela busca híbrida."
+        },
+        {
+          "id": "w01-q9",
+          "question": "No pgvector, qual a principal troca (trade-off) ao escolher o índice HNSW comparado ao IVFFlat em produção?",
+          "options": [
+            "HNSW oferece busca mais rápida e precisa, mas consome mais memória RAM.",
+            "HNSW só funciona para textos em inglês.",
+            "IVFFlat é sempre mais rápido e mais preciso que HNSW.",
+            "HNSW não suporta vetores de embeddings."
+          ],
+          "correctIndex": 0,
+          "explanation": "HNSW cria um grafo em camadas que entrega excelente velocidade e recall em produção, ao custo de maior uso de RAM e tempo de construção do índice."
+        },
+        {
+          "id": "w01-q10",
+          "question": "Qual é a ordem correta do pipeline profissional da Semana 1 na Empresa Horizonte?",
+          "options": [
+            "Leitura estruturada + contexto → Reranking → Resposta da IA → Busca híbrida",
+            "Leitura estruturada + contexto → Busca híbrida + RRF → Reranking → Resposta da IA",
+            "Resposta da IA → Busca híbrida → Leitura estruturada → Reranking",
+            "Reranking → Parsing → Resposta da IA → Busca vetorial"
+          ],
+          "correctIndex": 1,
+          "explanation": "Primeiro preparamos bem os dados (parsing + contexto), depois buscamos (híbrida + RRF), refinamos o topo (reranking) e só então entregamos os trechos limpos para a IA responder."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-02",
+      "type": "weekly",
+      "weekNumber": 2,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 02 — O Susto do Salário da Diretoria e o Cadeado no Banco",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w02-q1",
+          "question": "Por que escrever 'nunca revele salários' no system prompt NÃO garante segurança corporativa?",
+          "options": [
+            "Porque usuários podem enganar o modelo com frases maliciosas (prompt injection) se o dado chegar ao contexto.",
+            "Porque a IA não sabe ler português.",
+            "Porque o system prompt apaga o banco de dados.",
+            "Porque o JWT impede usar system prompts."
+          ],
+          "correctIndex": 0,
+          "explanation": "Segurança de verdade bloqueia o dado antes de chegar ao modelo; instruções em texto podem ser contornadas por prompt injection."
+        },
+        {
+          "id": "w02-q2",
+          "question": "O que acontece se você filtrar permissões de cargo DEPOIS da busca vetorial (post-filtering)?",
+          "options": [
+            "O banco fica mais seguro e mais rápido.",
+            "Os top-5 resultados podem vir todos da Diretoria, serem apagados no filtro e o vendedor ver tela vazia mesmo existindo docs públicos.",
+            "O vendedor recebe automaticamente permissão de Diretoria.",
+            "As tabelas do PDF se juntam sozinhas."
+          ],
+          "correctIndex": 1,
+          "explanation": "Post-filtering destrói o recall quando documentos restritos dominam o topo; o correto é pre-filtering via RLS/ACL antes da busca."
+        },
+        {
+          "id": "w02-q3",
+          "question": "Qual recurso nativo do PostgreSQL aplica o 'cadeado linha por linha' de acordo com o cargo do usuário?",
+          "options": [
+            "Row-Level Security (RLS)",
+            "Cross-Encoder",
+            "BM25",
+            "Audio Overview"
+          ],
+          "correctIndex": 0,
+          "explanation": "O PostgreSQL Row-Level Security (RLS) impõe políticas de acesso diretamente na camada de dados."
+        },
+        {
+          "id": "w02-q4",
+          "question": "Qual a ordem segura de uma consulta corporativa protegida?",
+          "options": [
+            "IA responde → Valida JWT → RLS → Busca",
+            "Valida JWT/RBAC → RLS/Pre-filtering no banco → Busca híbrida → IA gera resposta",
+            "Busca híbrida → IA gera resposta → RLS",
+            "RLS → Busca → Valida JWT no final"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sempre autentique o crachá (JWT/RBAC) primeiro, aplique o cadeado (RLS) antes da busca e entregue à IA apenas trechos já autorizados."
+        },
+        {
+          "id": "w02-q5",
+          "question": "Para provar ao Jurídico que o isolamento RBAC funciona, o que um Gestor de IA faz?",
+          "options": [
+            "Garante verbalmente que o código parece bom.",
+            "Roda uma suíte automatizada (pytest) simulando tentativas de vazamento cruzado e prompt injection.",
+            "Esconde os logs de acesso.",
+            "Desativa a busca híbrida."
+          ],
+          "correctIndex": 1,
+          "explanation": "Segurança corporativa se prova com testes automatizados reproduzíveis verificando inclusive citações e nomes de arquivos."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-03",
+      "type": "weekly",
+      "weekNumber": 3,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 03 — O Dia em que o Sistema 'Piorou' Sem Ninguém Perceber",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w03-q1",
+          "question": "Por que separar métricas de Retrieval (Recall@K, MRR) das métricas de Geração (Faithfulness)?",
+          "options": [
+            "Para saber exatamente se o erro foi do buscador (não achou a página) ou do LLM (inventou resposta).",
+            "Porque Retrieval só funciona no Windows.",
+            "Para deixar o sistema mais caro.",
+            "Porque Faithfulness mede velocidade da internet."
+          ],
+          "correctIndex": 0,
+          "explanation": "Separar retrieval e geração evita mexer no prompt quando o problema real estava nos chunks ou no buscador."
+        },
+        {
+          "id": "w03-q2",
+          "question": "Por que reservar pelo menos 15% do Golden Dataset para perguntas SEM resposta na base?",
+          "options": [
+            "Para testar se a IA sabe se abster ('não encontrei') em vez de alucinar respostas.",
+            "Para economizar linhas no arquivo JSON.",
+            "Para confundir o time comercial.",
+            "Porque a LGPD exige exatamente 15 perguntas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Medir a taxa de abstenção correta garante que o assistente não inventa prazos, preços ou cláusulas quando falta informação."
+        },
+        {
+          "id": "w03-q3",
+          "question": "Qual vantagem de usar rubricas objetivas (Sim/Não ou 1–3) no padrão LLM-as-a-judge?",
+          "options": [
+            "Reduz subjetividade e inconsistência do modelo avaliador comparado a notas soltas de 0 a 100.",
+            "Dispensa qualquer revisão humana inicial.",
+            "Elimina a necessidade de Golden Dataset.",
+            "Aumenta a latência do banco vetorial."
+          ],
+          "correctIndex": 0,
+          "explanation": "Critérios binários ou curtos produzem avaliações muito mais estáveis e auditáveis entre execuções."
+        },
+        {
+          "id": "w03-q4",
+          "question": "O que mede a métrica MRR (Mean Reciprocal Rank)?",
+          "options": [
+            "O custo mensal da nuvem.",
+            "Quão no topo da lista o primeiro documento relevante apareceu.",
+            "A quantidade de CPFs mascarados.",
+            "O tamanho em megabytes do PDF."
+          ],
+          "correctIndex": 1,
+          "explanation": "Quanto mais perto da posição #1 o documento certo aparecer, mais próximo de 1.0 fica o MRR."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-04",
+      "type": "weekly",
+      "weekNumber": 4,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 04 — A Reunião com a Dona Marta: Quanto Custa e Está Rápido?",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w04-q1",
+          "question": "Em observabilidade (Langfuse / OpenTelemetry), o que é um Span dentro de um Trace?",
+          "options": [
+            "Um erro fatal do servidor.",
+            "Cada etapa individual cronometrada (ex.: RBAC, busca, rerank, chamada LLM) dentro de uma requisição completa.",
+            "Um tipo de banco vetorial.",
+            "Uma licença de software."
+          ],
+          "correctIndex": 1,
+          "explanation": "O Trace representa a jornada inteira da pergunta; cada Span mede tempo, entrada, saída e custo de uma subetapa."
+        },
+        {
+          "id": "w04-q2",
+          "question": "O que mede a métrica TTFT (Time to First Token)?",
+          "options": [
+            "O tempo total para indexar 1 milhão de PDFs.",
+            "O tempo que o usuário espera até a primeira palavra da resposta começar a aparecer na tela.",
+            "O total de tokens pagos no ano.",
+            "O tempo de validade do crachá JWT."
+          ],
+          "correctIndex": 1,
+          "explanation": "TTFT governa a percepção de velocidade do usuário no chat."
+        },
+        {
+          "id": "w04-q3",
+          "question": "Para que serve um ADR (Architecture Decision Record) na rotina de um Gestor de IA?",
+          "options": [
+            "Para guardar senhas de banco de dados.",
+            "Registrar em 1–2 páginas o contexto, a decisão técnica, alternativas descartadas e impactos de custo/risco.",
+            "Substituir todos os testes automatizados.",
+            "Gerar gráficos no Excel automaticamente."
+          ],
+          "correctIndex": 1,
+          "explanation": "ADRs documentam o racional técnico e financeiro para diretoria, auditorias e futuros engenheiros do time."
+        },
+        {
+          "id": "w04-q4",
+          "question": "Qual a utilidade principal do FinOps de IA no painel do Langfuse?",
+          "options": [
+            "Cruzar custo real por consulta/departamento com as notas de qualidade (Evals).",
+            "Bloquear o acesso dos usuários no fim de semana.",
+            "Aumentar o tamanho dos PDFs.",
+            "Substituir o departamento financeiro."
+          ],
+          "correctIndex": 0,
+          "explanation": "FinOps permite provar retorno e cortar desperdícios sem comprometer a qualidade das respostas."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-05",
+      "type": "weekly",
+      "weekNumber": 5,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 05 — A Conta da API Assustou — e Lucas Cortou 60% do Gasto",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w05-q1",
+          "question": "Qual o cuidado de segurança OBRIGATÓRIO ao ativar Cache Semântico em um RAG corporativo?",
+          "options": [
+            "Usar o mesmo cache global para toda a empresa.",
+            "Particionar o cache por tenant/cargo (RBAC) para nunca servir resposta da Diretoria para outro perfil.",
+            "Guardar o cache em arquivo TXT público.",
+            "Desativar o monitoramento de custos."
+          ],
+          "correctIndex": 1,
+          "explanation": "Um cache semântico compartilhado sem isolamento de RBAC vira um furo grave de vazamento entre setores."
+        },
+        {
+          "id": "w05-q2",
+          "question": "Como o Model Routing reduz drasticamente a conta mensal de IA?",
+          "options": [
+            "Enviando tarefas simples para modelos menores/baratos e reservando modelos frontier para raciocínio complexo.",
+            "Respondendo sempre com textos vazios.",
+            "Desligando o sistema à tarde.",
+            "Usando o modelo mais caro em todas as etapas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Roteamento inteligente alinha o custo do modelo à real complexidade de cada pedido."
+        },
+        {
+          "id": "w05-q3",
+          "question": "Por que fazer projeção de custos para 100, 500 e 2.000 usuários antes de escalar?",
+          "options": [
+            "Para antecipar o orçamento (FinOps) e evitar surpresas na fatura quando toda a empresa adotar a ferramenta.",
+            "Porque a API só aceita múltiplos de 100.",
+            "Apenas para preencher slides.",
+            "Porque modelos pequenos não funcionam com 100 usuários."
+          ],
+          "correctIndex": 0,
+          "explanation": "Projeções de escala dão previsibilidade financeira para a diretoria aprovar expansão."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-06",
+      "type": "weekly",
+      "weekNumber": 6,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 06 — O CPF no Meio do Chat e o Escudo da LGPD",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w06-q1",
+          "question": "O que são PII (Informações Pessoalmente Identificáveis) no contexto da LGPD?",
+          "options": [
+            "Códigos de peças de alumínio.",
+            "Dados que identificam pessoas físicas como CPF, RG, nome completo, e-mail, telefone e salário.",
+            "Nomes de bibliotecas Python.",
+            "Métricas de latência do servidor."
+          ],
+          "correctIndex": 1,
+          "explanation": "PII requer proteção legal rigorosa pela LGPD e não deve trafegar exposto para APIs de terceiros ou logs sem controle."
+        },
+        {
+          "id": "w06-q2",
+          "question": "O que faz um middleware DLP (como Microsoft Presidio) com pseudonimização reversível?",
+          "options": [
+            "Substitui dados sensíveis por etiquetas seguras antes de enviar à IA/logs e restaura apenas na tela autorizada.",
+            "Deleta o banco de dados inteiro após cada consulta.",
+            "Publica o relatório no LinkedIn.",
+            "Aumenta o limite de tokens do modelo."
+          ],
+          "correctIndex": 0,
+          "explanation": "A IA externa resolve a tarefa vendo apenas placeholders (<CPF_1>), garantindo conformidade e privacidade."
+        },
+        {
+          "id": "w06-q3",
+          "question": "Por que mascarar PII também nos logs de observabilidade (Langfuse)?",
+          "options": [
+            "Porque logs costumam ser acessados por desenvolvedores e mantidos por semanas, criando novo risco de vazamento LGPD.",
+            "Porque o Langfuse não aceita números.",
+            "Para deixar a busca híbrida mais lenta.",
+            "Não é necessário mascarar logs."
+          ],
+          "correctIndex": 0,
+          "explanation": "Sanitizar tanto payloads externos quanto logs evita exposição interna indevida de dados pessoais."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-07",
+      "type": "weekly",
+      "weekNumber": 7,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 07 — Segunda-Feira às 9h: Quando 50 Pessoas Clicaram Juntas",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w07-q1",
+          "question": "Por que programação assíncrona (async/await) e connection pooling são vitais quando 50 pessoas clicam juntas?",
+          "options": [
+            "Evitam que uma requisição esperando resposta externa trave todas as outras e evitam estourar conexões do Postgres.",
+            "Deixam o código mais bonito visualmente.",
+            "Substituem a necessidade de autenticação.",
+            "Aumentam o preço da API."
+          ],
+          "correctIndex": 0,
+          "explanation": "I/O assíncrono e pooling bem dimensionado mantêm a API responsiva sob concorrência real."
+        },
+        {
+          "id": "w07-q2",
+          "question": "Para que servem Retry com Jitter, Circuit Breaker e Fallback?",
+          "options": [
+            "Para lidar automaticamente com instabilidades e rate limits de APIs externas sem derrubar a operação.",
+            "Para treinar embeddings mais rápido.",
+            "Para criar PDFs coloridos.",
+            "Para apagar dados antigos da LGPD."
+          ],
+          "correctIndex": 0,
+          "explanation": "Esses padrões de resiliência garantem continuidade mesmo quando o provedor principal oscila ou cai."
+        },
+        {
+          "id": "w07-q3",
+          "question": "Qual a diferença prática entre latência média e p95 em um teste de carga (k6/Locust)?",
+          "options": [
+            "A média pode esconder travamentos; o p95 mostra o tempo real sentido pelos 5% de pedidos mais lentos.",
+            "São exatamente o mesmo número.",
+            "p95 mede apenas o custo em dólares.",
+            "A média sempre é maior que o p95."
+          ],
+          "correctIndex": 0,
+          "explanation": "Picos de latência aparecem claramente no p95/p99 e definem se o usuário percebe o sistema como confiável."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-08",
+      "type": "weekly",
+      "weekNumber": 8,
+      "phaseId": "fase-1",
+      "title": "Prova da Semana 08 — A Esteira da Fábrica e a Versão 1.0 Oficial",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w08-q1",
+          "question": "O que é uma 'regressão silenciosa' em sistemas de IA?",
+          "options": [
+            "Quando um ajuste no prompt ou código melhora 1 caso, mas piora secretamente dezenas de outros casos sem gerar erro de sintaxe.",
+            "Quando o servidor desliga sem barulho.",
+            "Quando o usuário fecha o navegador.",
+            "Quando o Docker ocupa pouco espaço."
+          ],
+          "correctIndex": 0,
+          "explanation": "Em IA, o código pode rodar sem crash e ainda assim perder qualidade — por isso quality gates com evals são indispensáveis."
+        },
+        {
+          "id": "w08-q2",
+          "question": "Como equilibrar velocidade e custo no CI/CD de IA (GitHub Actions)?",
+          "options": [
+            "Rodar lint + testes RBAC/DLP + amostra rápida de evals em cada PR, e a bateria completa em rotina noturna.",
+            "Nunca rodar testes automáticos.",
+            "Rodar 5.000 evals a cada letra alterada.",
+            "Desativar os testes de segurança no PR."
+          ],
+          "correctIndex": 0,
+          "explanation": "Estratégia em camadas protege contra regressões graves sem travar o ritmo de entrega nem estourar custos de API."
+        },
+        {
+          "id": "w08-q3",
+          "question": "O que caracteriza uma Release v1.0 pronta para portfólio executivo?",
+          "options": [
+            "Código versionado com documentação reproduzível, métricas reais de evals/carga e ADR explicando as decisões.",
+            "Apenas um print da tela do chat.",
+            "Um script solto sem README.",
+            "Somente teoria sem código."
+          ],
+          "correctIndex": 0,
+          "explanation": "Artefatos reproduzíveis e métricas reais comprovam maturidade de engenharia em produção."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-09",
+      "type": "weekly",
+      "weekNumber": 9,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 09 — Da IA que Só Responde para o Agente que Executa",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w09-q1",
+          "question": "Qual a regra de ouro entre usar um workflow determinístico (fluxo fixo) vs. um agente autônomo?",
+          "options": [
+            "Use fluxo fixo sempre que o caminho for previsível; use agente apenas quando o fluxo realmente exigir decisões dinâmicas.",
+            "Use sempre o máximo de agentes possível.",
+            "Nunca use fluxos fixos em empresas.",
+            "Agentes são sempre mais baratos que fluxos fixos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Workflows determinísticos são mais baratos, rápidos e previsíveis; autonomia só se justifica quando o problema varia dinamicamente."
+        },
+        {
+          "id": "w09-q2",
+          "question": "Por que modelar agentes como grafos de estado (LangGraph) com limite de iterações e checkpoints?",
+          "options": [
+            "Para evitar loops infinitos que queimam dinheiro e permitir retomar tarefas longas após falhas sem recomeçar do zero.",
+            "Para deixar o código mais complexo.",
+            "Para eliminar o banco de dados.",
+            "Para impedir o uso de ferramentas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Controle de estado, limites explícitos e persistência tornam agentes governáveis em produção."
+        },
+        {
+          "id": "w09-q3",
+          "question": "O que acontece se um agente autônomo entrar em loop sem orçamento máximo de tokens/passos?",
+          "options": [
+            "Ele pode disparar centenas de chamadas repetidas, travar o fluxo e explodir a fatura da API.",
+            "Ele corrige o erro sozinho de graça.",
+            "O banco de dados ganha mais memória.",
+            "Nada, loops não consomem tokens."
+          ],
+          "correctIndex": 0,
+          "explanation": "Teto de iterações e orçamento por execução são travas obrigatórias de FinOps e confiabilidade."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-10",
+      "type": "weekly",
+      "weekNumber": 10,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 10 — O Botão de Pausa Antes de Enviar para o Cliente",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w10-q1",
+          "question": "Quando o padrão Human-in-the-Loop (HITL) é obrigatório em agentes corporativos?",
+          "options": [
+            "Em ações com efeito colateral no mundo real (enviar e-mail externo, aprovar descontos, alterar/apagar registros).",
+            "Em toda consulta simples de leitura.",
+            "Apenas para mudar a cor do botão.",
+            "Nunca, agentes devem agir 100% sozinhos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Leitura pode ser autônoma sob RBAC; escrita e ações externas críticas exigem validação humana."
+        },
+        {
+          "id": "w10-q2",
+          "question": "Qual o papel conjunto do Kill Switch e da Trilha de Auditoria Imutável?",
+          "options": [
+            "Parar imediatamente ações autônomas em incidentes e provar quem aprovou cada ação e com quais dados.",
+            "Acelerar a placa de vídeo.",
+            "Substituir o login de usuário.",
+            "Apagar evidências de erro."
+          ],
+          "correctIndex": 0,
+          "explanation": "Controles de emergência e rastreabilidade são exigências básicas de risco operacional e compliance."
+        },
+        {
+          "id": "w10-q3",
+          "question": "Por que usar execução durável (Temporal / checkpointers) quando a aprovação humana pode demorar 2 dias?",
+          "options": [
+            "Porque o fluxo fica salvo no banco sem prender memória RAM e retoma exatamente do ponto de pausa quando aprovado.",
+            "Porque um script com time.sleep(48h) é mais seguro.",
+            "Para obrigar o gerente a aprovar em 5 segundos.",
+            "Para não precisar de banco de dados."
+          ],
+          "correctIndex": 0,
+          "explanation": "Execução durável sobrevive a reinícios de servidor e longas pausas humanas sem perder estado."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-11",
+      "type": "weekly",
+      "weekNumber": 11,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 11 — O 'USB-C' da Empresa: Conectando ERP, CRM e Estoque",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w11-q1",
+          "question": "Por que o MCP (Model Context Protocol) é comparado ao 'USB-C' dos agentes de IA?",
+          "options": [
+            "Porque padroniza a conexão entre modelos/agentes e ferramentas corporativas, evitando reescrever conectores sob medida.",
+            "Porque exige um cabo físico no servidor.",
+            "Porque funciona apenas em celulares.",
+            "Porque substitui o protocolo HTTP da internet."
+          ],
+          "correctIndex": 0,
+          "explanation": "MCP reduz acoplamento e custo de manutenção ao criar um contrato único para tools, resources e prompts."
+        },
+        {
+          "id": "w11-q2",
+          "question": "Quais controles de segurança uma ferramenta exposta em um MCP Server precisa ter?",
+          "options": [
+            "Validação estrita de parâmetros (JSON Schema), autorização por escopo/RBAC e logs de auditoria.",
+            "Aceitar qualquer comando SQL livre vindo do LLM.",
+            "Rodar sempre com permissão de superusuário.",
+            "Não registrar quem chamou a ferramenta."
+          ],
+          "correctIndex": 0,
+          "explanation": "Ferramentas de agentes nunca podem confiar cegamente nos argumentos gerados pelo modelo."
+        },
+        {
+          "id": "w11-q3",
+          "question": "Qual benefício executivo de padronizar integrações ERP/CRM via MCP?",
+          "options": [
+            "Trocar ou adicionar modelos de IA sem precisar refazer todas as integrações com sistemas legados.",
+            "Eliminar a necessidade de ERP na empresa.",
+            "Zerar o custo de internet.",
+            "Impedir auditorias."
+          ],
+          "correctIndex": 0,
+          "explanation": "Desacoplar o provedor de IA das integrações internas evita vendor lock-in."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-12",
+      "type": "weekly",
+      "weekNumber": 12,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 12 — Memória de Elefante e Avaliando o Caminho do Agente",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w12-q1",
+          "question": "Qual a diferença entre memória de curto prazo, episódica e semântica em agentes?",
+          "options": [
+            "Curto prazo = conversa atual; Episódica = histórico/preferências passadas do usuário; Semântica = base de conhecimento geral.",
+            "Todas significam o mesmo que memória RAM.",
+            "Episódica serve apenas para vídeos.",
+            "Semântica apaga após 5 minutos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Separar camadas de memória permite personalização segura sem poluir a janela de contexto."
+        },
+        {
+          "id": "w12-q2",
+          "question": "O que os Trajectory Evals medem que a avaliação da resposta final sozinha não vê?",
+          "options": [
+            "Se o agente escolheu as ferramentas certas, na ordem certa e sem desperdício de passos/custo.",
+            "Apenas a ortografia da resposta final.",
+            "A velocidade da placa de rede.",
+            "O número de usuários cadastrados."
+          ],
+          "correctIndex": 0,
+          "explanation": "Um agente pode acertar a resposta final por sorte depois de chamar 5 ferramentas erradas — trajectory evals pegam isso."
+        },
+        {
+          "id": "w12-q3",
+          "question": "Quando vale usar arquitetura Multi-Agente (Supervisor / Handoffs)?",
+          "options": [
+            "Apenas quando domínios e ferramentas são complexos demais para um único agente bem estruturado manter alta precisão.",
+            "Sempre, mesmo para perguntas simples de FAQ.",
+            "Para aumentar artificialmente a latência.",
+            "Quando não queremos fazer evals."
+          ],
+          "correctIndex": 0,
+          "explanation": "Mais agentes aumentam custo, latência e pontos de falha; só divida quando houver ganho mensurável."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-13",
+      "type": "weekly",
+      "weekNumber": 13,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 13 — Do Carro Particular ao Metrô: Rodando IA Própria em Escala",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w13-q1",
+          "question": "Por que o vLLM supera ferramentas individuais (como Ollama) ao atender 30 usuários simultâneos?",
+          "options": [
+            "Por causa do Continuous Batching e PagedAttention, que processam múltiplos pedidos em paralelo otimizando a VRAM.",
+            "Porque não usa placa de vídeo.",
+            "Porque limita o uso a 1 pessoa por vez.",
+            "Porque reduz o texto para 10 palavras."
+          ],
+          "correctIndex": 0,
+          "explanation": "Motores de serving industrial maximizam throughput concorrente e reduzem desperdício de memória de KV Cache."
+        },
+        {
+          "id": "w13-q2",
+          "question": "Por que calcular a VRAM de produção olhando apenas o tamanho do arquivo do modelo dá erro?",
+          "options": [
+            "Porque cada usuário simultâneo consome memória extra de KV Cache proporcional ao tamanho do contexto aberto.",
+            "Porque arquivos de modelo duplicam no HD.",
+            "Porque a VRAM não guarda o modelo.",
+            "Porque o KV Cache fica só no navegador do cliente."
+          ],
+          "correctIndex": 0,
+          "explanation": "Sob concorrência, o KV Cache cresce rapidamente e causa erro OOM se não for dimensionado."
+        },
+        {
+          "id": "w13-q3",
+          "question": "O que a Quantização (FP8, AWQ, GGUF) entrega na prática?",
+          "options": [
+            "Reduz o consumo de VRAM e acelera a geração mantendo qualidade muito próxima da original.",
+            "Aumenta em 10x o custo da placa de vídeo.",
+            "Impede o uso de RAG.",
+            "Transforma texto em imagem."
+          ],
+          "correctIndex": 0,
+          "explanation": "Quantização é alavanca central de FinOps para rodar modelos open-weights em hardware acessível."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-14",
+      "type": "weekly",
+      "weekNumber": 14,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 14 — O Chef Estrelado Ensinando o Cozinheiro Rápido",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w14-q1",
+          "question": "Quando escolher RAG vs. Fine-Tuning?",
+          "options": [
+            "RAG para conhecimento factual que muda com frequência (preços, manuais); Fine-Tuning para estilo, formato rígido ou habilidade especializada.",
+            "Fine-Tuning para atualizar preços todo dia.",
+            "RAG apenas para treinar pesos da rede neural.",
+            "São técnicas idênticas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Usar fine-tuning como banco de fatos é caro e desatualiza rápido; RAG resolve conhecimento dinâmico."
+        },
+        {
+          "id": "w14-q2",
+          "question": "Como funciona a Destilação de Conhecimento usando traces do Langfuse?",
+          "options": [
+            "Você cura exemplos excelentes gerados por um modelo frontier ('professor') e treina um SLM ('aluno') rápido e barato para replicá-los.",
+            "Você apaga todos os traces antigos.",
+            "Você mistura respostas erradas para confundir o aluno.",
+            "Você roda o modelo grande sem GPU."
+          ],
+          "correctIndex": 0,
+          "explanation": "Seus próprios traces bem avaliados em produção viram o melhor dataset de destilação."
+        },
+        {
+          "id": "w14-q3",
+          "question": "Por que separar estritamente conjuntos de treino, validação e teste (sem vazamento)?",
+          "options": [
+            "Para medir se o modelo realmente aprendeu a generalizar em casos inéditos e não apenas decorou o treino.",
+            "Para triplicar o tamanho do arquivo.",
+            "Porque JSONL só aceita 3 arquivos.",
+            "Para impedir a avaliação automática."
+          ],
+          "correctIndex": 0,
+          "explanation": "Testar com exemplos vistos no treino gera falsa sensação de 100% de acerto."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-15",
+      "type": "weekly",
+      "weekNumber": 15,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 15 — Colando 'Post-its' Inteligentes no Modelo (QLoRA)",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w15-q1",
+          "question": "Como o QLoRA viabiliza o ajuste fino de um modelo 7B–14B em uma única GPU acessível?",
+          "options": [
+            "Congela o modelo base quantizado em 4 bits e treina apenas pequenas matrizes adaptadoras (LoRA) por cima.",
+            "Treina todos os bilhões de parâmetros do zero.",
+            "Roda o treino apenas na memória do mouse.",
+            "Remove 90% do vocabulário do modelo."
+          ],
+          "correctIndex": 0,
+          "explanation": "QLoRA derruba drasticamente o requisito de VRAM mantendo alta eficácia na especialização."
+        },
+        {
+          "id": "w15-q2",
+          "question": "Quais são os dois riscos clássicos ao exagerar nas epochs ou learning rate no fine-tuning?",
+          "options": [
+            "Overfitting (decorar exemplos) e Catastrophic Forgetting (perder capacidades gerais anteriores).",
+            "Aumentar a memória RAM do servidor.",
+            "Criar um índice HNSW.",
+            "Melhorar infinitamente sem limite."
+          ],
+          "correctIndex": 0,
+          "explanation": "Avaliar no Golden Dataset após cada checkpoint evita degradar o modelo."
+        },
+        {
+          "id": "w15-q3",
+          "question": "Qual a única forma justa de saber se seu SLM ajustado com QLoRA vale a pena?",
+          "options": [
+            "Compará-lo contra o modelo base e a API frontier no mesmo Golden Dataset medindo acurácia, latência e custo.",
+            "Perguntar 1 frase informal e aprovar no sentimento.",
+            "Ignorar a taxa de erro em casos novos.",
+            "Escolher sempre o modelo com nome mais novo."
+          ],
+          "correctIndex": 0,
+          "explanation": "Decisão de engenharia se baseia em benchmark reproduzível, não em hype."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-16",
+      "type": "weekly",
+      "weekNumber": 16,
+      "phaseId": "fase-2",
+      "title": "Prova da Semana 16 — A Conta do CFO e o Lançamento da Versão 2.0",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w16-q1",
+          "question": "No cálculo de Break-Even entre API pay-per-token vs. GPU dedicada, qual fator oculto mais derruba contas otimistas?",
+          "options": [
+            "A ociosidade da GPU (pagar 24h/dia mesmo de madrugada e fins de semana) + custo de operação/manutenção.",
+            "A cor do gabinete do servidor.",
+            "O preço do teclado.",
+            "O número de arquivos PDF."
+          ],
+          "correctIndex": 0,
+          "explanation": "TCO honesto inclui ociosidade, redundância e horas de engenharia, não apenas o preço por hora da GPU."
+        },
+        {
+          "id": "w16-q2",
+          "question": "Qual a postura madura de um Gestor de IA ao apresentar o ADR #02 para o CFO?",
+          "options": [
+            "Mostrar o volume exato (break-even) e critérios de sigilo em que modelo próprio vence API, mantendo arquitetura híbrida.",
+            "Insistir em comprar servidores caros mesmo com baixo volume.",
+            "Evitar falar de dinheiro na reunião.",
+            "Prometer custo zero em produção."
+          ],
+          "correctIndex": 0,
+          "explanation": "Diretoria valoriza transparência financeira e arquitetura híbrida orientada por dados."
+        },
+        {
+          "id": "w16-q3",
+          "question": "O que a Release v2.0 consolida no seu portfólio técnico?",
+          "options": [
+            "RAG governado + agente durável com HITL + servidor MCP + rota de SLM ajustado com benchmark real.",
+            "Apenas um chatbot simples sem banco.",
+            "Somente slides teóricos.",
+            "Um script sem testes."
+          ],
+          "correctIndex": 0,
+          "explanation": "A v2.0 demonstra domínio ponta a ponta de engenharia de sistemas de IA em produção."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-17",
+      "type": "weekly",
+      "weekNumber": 17,
+      "phaseId": "fase-3",
+      "title": "Prova da Semana 17 — Entrando na Liga Grande: Nuvem Privada Sem Internet Aberta",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w17-q1",
+          "question": "Por que grandes corporações exigem Azure AI Foundry ou AWS Bedrock com Private Endpoints?",
+          "options": [
+            "Para que prompts e dados corporativos trafeguem apenas em rede privada fechada, sob contrato jurídico e auditoria.",
+            "Porque a internet pública é mais cara.",
+            "Porque modelos não rodam fora da Azure.",
+            "Para eliminar a necessidade de RBAC."
+          ],
+          "correctIndex": 0,
+          "explanation": "Isolamento de rede (VPC/VNet) e garantias contratuais de não retenção/treino são pré-requisitos de InfoSec."
+        },
+        {
+          "id": "w17-q2",
+          "question": "O que substitui chaves de API estáticas coladas no código em arquiteturas corporativas?",
+          "options": [
+            "IAM com Princípio do Menor Privilégio e Identidades Gerenciadas (Managed Identities / IAM Roles).",
+            "Salvar a senha em comentário do código.",
+            "Compartilhar a chave no grupo de WhatsApp.",
+            "Usar a mesma senha para toda a empresa."
+          ],
+          "correctIndex": 0,
+          "explanation": "Credenciais temporárias gerenciadas pela nuvem eliminam o risco de vazamento de chaves fixas."
+        },
+        {
+          "id": "w17-q3",
+          "question": "Por que saber desenhar um diagrama de arquitetura zero-trust acelera aprovações?",
+          "options": [
+            "Porque times de InfoSec conseguem auditar rapidamente cada fronteira de rede, autenticação e armazenamento de dados.",
+            "Porque dispensa programar o backend.",
+            "Porque reduz o tamanho do modelo.",
+            "Apenas por estética."
+          ],
+          "correctIndex": 0,
+          "explanation": "Clareza arquitetural reduz meses de atrito com segurança da informação."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-18",
+      "type": "weekly",
+      "weekNumber": 18,
+      "phaseId": "fase-3",
+      "title": "Prova da Semana 18 — Cofre de Chaves e Servidores por Receita de Código",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w18-q1",
+          "question": "Qual a diferença prática de usar CMK/KMS (Chave Gerenciada pelo Cliente)?",
+          "options": [
+            "A própria empresa controla a chave que criptografa seus dados, podendo revogar acesso se necessário em auditorias.",
+            "Dispensa senhas de usuários.",
+            "Aumenta a velocidade da busca vetorial.",
+            "Serve apenas para enviar e-mails."
+          ],
+          "correctIndex": 0,
+          "explanation": "CMK/KMS atende requisitos rigorosos de soberania e conformidade (ISO 27001 / SOC 2)."
+        },
+        {
+          "id": "w18-q2",
+          "question": "Por que provisionar nuvem com IaC (Terraform ou Bicep) e Budgets ativos?",
+          "options": [
+            "Garante ambientes reproduzíveis sem erro manual, rastreáveis no Git e protegidos contra sustos na fatura.",
+            "Para gastar mais tempo clicando no painel web.",
+            "Para impedir que outros engenheiros entendam a infra.",
+            "Porque nuvens não têm interface gráfica."
+          ],
+          "correctIndex": 0,
+          "explanation": "IaC traz governança, repetibilidade e teardown rápido em laboratórios e produção."
+        },
+        {
+          "id": "w18-q3",
+          "question": "Na decisão On-Premises vs. Cloud Privada, qual a diferença entre CAPEX e OPEX?",
+          "options": [
+            "CAPEX é investimento inicial alto em compra de hardware próprio; OPEX é despesa operacional mensal sob demanda na nuvem.",
+            "CAPEX é sempre gratuito.",
+            "OPEX exige comprar prédio próprio.",
+            "São sinônimos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Entender CAPEX vs. OPEX permite alinhar a recomendação técnica à estratégia financeira da empresa."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-19",
+      "type": "weekly",
+      "weekNumber": 19,
+      "phaseId": "fase-3",
+      "title": "Prova da Semana 19 — O Dia em que Lucas Atacou o Próprio Sistema",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w19-q1",
+          "question": "Como funciona um ataque de Prompt Injection Indireto em um sistema RAG?",
+          "options": [
+            "O atacante esconde instruções maliciosas dentro de um documento/PDF externo que será recuperado e lido pelo LLM.",
+            "O atacante quebra fisicamente o servidor.",
+            "O usuário esquece a senha do Wi-Fi.",
+            "O banco de dados fica sem espaço em disco."
+          ],
+          "correctIndex": 0,
+          "explanation": "Dados recuperados nunca são confiáveis; sem separação entre dados e instruções, um PDF malicioso pode sequestrar o agente."
+        },
+        {
+          "id": "w19-q2",
+          "question": "Qual o objetivo do Red Teaming automatizado (Promptfoo / Garak) baseado no OWASP LLM Top 10?",
+          "options": [
+            "Descobrir vulnerabilidades de injeção, vazamento e abuso de ferramentas antes de o atacante real encontrá-las.",
+            "Decorar a tela do sistema de vermelho.",
+            "Aumentar a velocidade de download.",
+            "Substituir o firewall da empresa."
+          ],
+          "correctIndex": 0,
+          "explanation": "Testes ofensivos sistemáticos transformam segurança de IA em evidência mensurável."
+        },
+        {
+          "id": "w19-q3",
+          "question": "O que significa a falha 'Excessive Agency' no OWASP Top 10 for LLM?",
+          "options": [
+            "Dar a um agente mais permissões, ferramentas ou autonomia de escrita do que ele realmente precisa.",
+            "Contratar muitas agências de marketing.",
+            "Usar busca híbrida com reranking.",
+            "Fazer cache semântico."
+          ],
+          "correctIndex": 0,
+          "explanation": "Princípio do menor privilégio também vale para as ferramentas e ações de agentes autônomos."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-20",
+      "type": "weekly",
+      "weekNumber": 20,
+      "phaseId": "fase-3",
+      "title": "Prova da Semana 20 — A Cebola Blindada: Provando 0% de Falhas Críticas",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w20-q1",
+          "question": "O que significa 'Defesa em Profundidade' em aplicações de IA?",
+          "options": [
+            "Empilhar múltiplas camadas independentes (Input Guardrails, RBAC no banco, Sandbox de ferramentas, bloqueio de egress e Output Guardrails).",
+            "Confiar apenas em uma frase forte no system prompt.",
+            "Esconder o código-fonte sem testar.",
+            "Desligar a internet do escritório inteiro."
+          ],
+          "correctIndex": 0,
+          "explanation": "Se uma camada falhar diante de um ataque inédito, as camadas seguintes impedem o dano."
+        },
+        {
+          "id": "w20-q2",
+          "question": "Por que repetir exatamente a mesma bateria de Red Teaming após aplicar as correções?",
+          "options": [
+            "Para provar com números de 'antes e depois' que as vulnerabilidades críticas foram realmente eliminadas.",
+            "Para gastar créditos da API.",
+            "Porque o Promptfoo apaga a primeira rodada.",
+            "Apenas para cumprir tabela."
+          ],
+          "correctIndex": 0,
+          "explanation": "Comparativo auditável de queda na taxa de sucesso de ataques é prova executiva de maturidade."
+        },
+        {
+          "id": "w20-q3",
+          "question": "O que não pode faltar em um Relatório Executivo de Red Teaming para CTO/CISO?",
+          "options": [
+            "Escopo atacado, taxa de bloqueio antes/depois, severidade das falhas mitigadas e riscos residuais monitorados.",
+            "500 páginas de logs brutos sem resumo.",
+            "Apenas elogios à ferramenta.",
+            "Senhas dos usuários de teste."
+          ],
+          "correctIndex": 0,
+          "explanation": "Liderança técnica precisa de síntese clara de risco e evidência de remediação."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-21",
+      "type": "weekly",
+      "weekNumber": 21,
+      "phaseId": "fase-4",
+      "title": "Prova da Semana 21 — As Regras do Jogo: ISO 42001, NIST e a 'Bula' da IA",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w21-q1",
+          "question": "Quais são as 4 funções centrais do NIST AI Risk Management Framework (AI RMF)?",
+          "options": [
+            "Governar (Govern), Mapear (Map), Medir (Measure) e Gerenciar (Manage).",
+            "Codar, Subir, Esquecer e Torcer.",
+            "Buscar, Cortar, Salvar e Imprimir.",
+            "Comprar, Alugar, Vender e Fechar."
+          ],
+          "correctIndex": 0,
+          "explanation": "O NIST AI RMF fornece um ciclo contínuo de governança que se encaixa diretamente com a ISO/IEC 42001."
+        },
+        {
+          "id": "w21-q2",
+          "question": "Para que serve um AI System Card (a 'bula' do sistema de IA)?",
+          "options": [
+            "Documentar finalidade, limites de uso, dados permitidos, métricas de eval, riscos conhecidos e o responsável humano.",
+            "Servir como cartão de visitas pessoal.",
+            "Substituir o banco PostgreSQL.",
+            "Aumentar o tamanho dos embeddings."
+          ],
+          "correctIndex": 0,
+          "explanation": "System Cards dão transparência e responsabilização clara para auditorias e usuários internos."
+        },
+        {
+          "id": "w21-q3",
+          "question": "Qual a utilidade prática de um Go-Live Gate de 1 página?",
+          "options": [
+            "Garantir que nenhum projeto de IA vá para produção sem cumprir critérios mínimos de RBAC, DLP, Evals, FinOps e dono responsável.",
+            "Atrasar todos os projetos indefinidamente.",
+            "Eliminar testes de software.",
+            "Proibir o uso de IA na empresa."
+          ],
+          "correctIndex": 0,
+          "explanation": "Um gate objetivo padroniza a barra de qualidade e protege a empresa sem criar burocracia paralisante."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-22",
+      "type": "weekly",
+      "weekNumber": 22,
+      "phaseId": "fase-4",
+      "title": "Prova da Semana 22 — Fim do 'Shadow AI' e a Equipe Virando Fã da Tecnologia",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w22-q1",
+          "question": "Qual a estratégia mais eficaz para combater o Shadow AI em uma empresa?",
+          "options": [
+            "Criar Política de Uso clara (semáforo Verde/Amarelo/Vermelho) + oferecer uma ferramenta corporativa segura e fácil de usar.",
+            "Apenas mandar um e-mail proibindo IA sem dar alternativa.",
+            "Ignorar o problema.",
+            "Bloquear o acesso à internet de todos os funcionários."
+          ],
+          "correctIndex": 0,
+          "explanation": "Proibição pura empurra o uso para o celular pessoal; governança + alternativa segura resolve na raiz."
+        },
+        {
+          "id": "w22-q2",
+          "question": "Na matriz Build vs. Buy, quando faz mais sentido CONSTRUIR (Build) em vez de COMPRAR pronto (Buy)?",
+          "options": [
+            "Quando o fluxo é diferencial competitivo central da empresa ou exige sigilo/integração sob medida que SaaS comum não atende.",
+            "Para tudo, incluindo chat de reuniões e correção ortográfica.",
+            "Nunca vale construir nada.",
+            "Apenas quando o time não tem tempo."
+          ],
+          "correctIndex": 0,
+          "explanation": "Comprar commodity e construir o diferencial maximiza velocidade e retorno sobre o capital."
+        },
+        {
+          "id": "w22-q3",
+          "question": "Como vencer resistência cultural nos primeiros 90 dias de adoção de IA?",
+          "options": [
+            "Começar por uma dor repetitiva real da equipe com apoio de campeões internos e medir horas economizadas visíveis.",
+            "Impor o uso sem treinamento nem escuta.",
+            "Substituir todos os processos no dia 1.",
+            "Falar apenas em termos matemáticos complexos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Vitórias rápidas em tarefas odiadas geram tração orgânica e confiança na equipe."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-23",
+      "type": "weekly",
+      "weekNumber": 23,
+      "phaseId": "fase-4",
+      "title": "Prova da Semana 23 — A Conta de Retorno (ROI) e a Revisão para o Selo Oficial",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w23-q1",
+          "question": "Se um projeto de IA tem TCO anual de R$ 80 mil e gera R$ 20 mil/mês de economia comprovada, qual o Payback?",
+          "options": [
+            "4 meses (e ROI expressivo já no primeiro ano).",
+            "4 anos.",
+            "12 meses exatos.",
+            "Não tem payback."
+          ],
+          "correctIndex": 0,
+          "explanation": "80 mil divididos por 20 mil/mês = 4 meses para se pagar, gerando R$ 160 mil líquidos nos 8 meses restantes do ano 1."
+        },
+        {
+          "id": "w23-q2",
+          "question": "Qual o papel estratégico de certificações como Azure AI-102, AWS ou ISO 42001 na carreira de Gestor de IA?",
+          "options": [
+            "Furar filtros corporativos de RH e validar externamente domínio técnico/governança para cargos acima de R$ 22k.",
+            "Substituir totalmente a necessidade de portfólio prático.",
+            "Garantir emprego sem entrevista.",
+            "Servir apenas para quem nunca trabalhou."
+          ],
+          "correctIndex": 0,
+          "explanation": "A combinação vencedora é Portfólio com casos reais + 1 ou 2 certificações de alto peso."
+        },
+        {
+          "id": "w23-q3",
+          "question": "Qual a estrutura ideal de uma apresentação executiva de 6 slides do Projeto-Âncora?",
+          "options": [
+            "Dor de negócio → Arquitetura → Segurança (RBAC/Red Team) → Qualidade (Evals) → FinOps/ROI → Governança.",
+            "6 slides cheios de código Python em fonte pequena.",
+            "Apenas o logo do projeto e o preço da GPU.",
+            "Somente teoria de artigos acadêmicos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Narrativa focada em risco, qualidade e retorno financeiro fala direto com quem decide contratação e orçamento."
+        }
+      ]
+    },
+    {
+      "id": "quiz-sem-24",
+      "type": "weekly",
+      "weekNumber": 24,
+      "phaseId": "fase-4",
+      "title": "Prova da Semana 24 — De Iniciante a Líder de IA Auditável",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w24-q1",
+          "question": "Qual a maior diferença entre um 'entusiasta de prompt' e um Gestor/Arquiteto de IA contratado acima de R$ 22 mil?",
+          "options": [
+            "Domínio de sistemas confiáveis em produção: segurança (RBAC/OWASP), avaliação mensurável (Evals), FinOps, governança e ROI.",
+            "Saber decorar 200 prompts prontos.",
+            "Usar apenas ferramentas gratuitas sem controle.",
+            "Nunca conversar com diretoria ou área comercial."
+          ],
+          "correctIndex": 0,
+          "explanation": "Empresas pagam alto por quem tira IA do protótipo e garante segurança, previsibilidade e retorno financeiro."
+        },
+        {
+          "id": "w24-q2",
+          "question": "Qual a forma mais eficiente de abrir conversas para vagas de liderança em IA além de portais de emprego?",
+          "options": [
+            "Abordagem direta a CEOs/Diretores com diagnóstico curto de uma dor real do setor + portfólio com cases e vídeos de 90s.",
+            "Enviar o mesmo currículo genérico para 500 vagas sem portfólio.",
+            "Esperar anos antes de mostrar qualquer projeto.",
+            "Esconder experiência prévia comercial e de negócios."
+          ],
+          "correctIndex": 0,
+          "explanation": "Combinar visão comercial real com entregas técnicas auditáveis cria posicionamento raro e imediato."
+        },
+        {
+          "id": "w24-q3",
+          "question": "Por que usar o NotebookLM como simulador de entrevista técnica e executiva na Semana 24?",
+          "options": [
+            "Para treinar responder objeções reais de CTO, Jurídico e CFO cruzando a teoria oficial com os números do seu próprio projeto.",
+            "Para decorar respostas robóticas.",
+            "Para evitar estudar o próprio código.",
+            "Apenas para gerar música."
+          ],
+          "correctIndex": 0,
+          "explanation": "Praticar defesa oral sob pressão consolida o vocabulário de liderança antes das entrevistas reais."
+        }
+      ]
+    }
+  ],
+  "phaseExams": [
+    {
+      "id": "exam-fase-1",
+      "type": "phase",
+      "phaseId": "fase-1",
+      "title": "Prova de Fechamento — Fase 1 (RAG, RBAC & Evals)",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w01-q1",
+          "question": "Na Empresa Horizonte, um vendedor cola um manual inteiro de 200 páginas no chat (context window) para tirar uma dúvida sobre uma regra da página 110. Qual problema clássico ocorre?",
+          "options": [
+            "O modelo foca no começo e no fim e perde precisão no meio (Lost in the Middle).",
+            "O banco de dados apaga automaticamente as páginas pares do arquivo.",
+            "A IA traduz o manual para inglês antes de responder.",
+            "O modelo trava apenas se o texto tiver menos de 500 letras."
+          ],
+          "correctIndex": 0,
+          "explanation": "Em textos muito longos, LLMs sofrem do fenômeno 'Lost in the Middle': dão mais atenção ao início e ao fim e perdem detalhes no miolo, além de ficarem mais lentos e caros."
+        },
+        {
+          "id": "w01-q2",
+          "question": "Em um sistema RAG, a IA errou o prazo de garantia. Ao investigar, você vê que o buscador encontrou a página CERTA do manual, mas a IA interpretou errado e inventou outro número. Onde foi a falha?",
+          "options": [
+            "Na etapa de fatiar o documento (Chunking).",
+            "Na etapa de escrever a resposta final (Generation).",
+            "No índice HNSW do banco de dados.",
+            "No crachá JWT do usuário."
+          ],
+          "correctIndex": 1,
+          "explanation": "O RAG tem duas etapas: Busca (Retrieval) e Resposta (Generation). Se a página certa chegou até a IA e mesmo assim ela inventou um número, o erro foi na etapa de Geração."
+        },
+        {
+          "id": "w02-q1",
+          "question": "Por que escrever 'nunca revele salários' no system prompt NÃO garante segurança corporativa?",
+          "options": [
+            "Porque usuários podem enganar o modelo com frases maliciosas (prompt injection) se o dado chegar ao contexto.",
+            "Porque a IA não sabe ler português.",
+            "Porque o system prompt apaga o banco de dados.",
+            "Porque o JWT impede usar system prompts."
+          ],
+          "correctIndex": 0,
+          "explanation": "Segurança de verdade bloqueia o dado antes de chegar ao modelo; instruções em texto podem ser contornadas por prompt injection."
+        },
+        {
+          "id": "w02-q2",
+          "question": "O que acontece se você filtrar permissões de cargo DEPOIS da busca vetorial (post-filtering)?",
+          "options": [
+            "O banco fica mais seguro e mais rápido.",
+            "Os top-5 resultados podem vir todos da Diretoria, serem apagados no filtro e o vendedor ver tela vazia mesmo existindo docs públicos.",
+            "O vendedor recebe automaticamente permissão de Diretoria.",
+            "As tabelas do PDF se juntam sozinhas."
+          ],
+          "correctIndex": 1,
+          "explanation": "Post-filtering destrói o recall quando documentos restritos dominam o topo; o correto é pre-filtering via RLS/ACL antes da busca."
+        },
+        {
+          "id": "w03-q1",
+          "question": "Por que separar métricas de Retrieval (Recall@K, MRR) das métricas de Geração (Faithfulness)?",
+          "options": [
+            "Para saber exatamente se o erro foi do buscador (não achou a página) ou do LLM (inventou resposta).",
+            "Porque Retrieval só funciona no Windows.",
+            "Para deixar o sistema mais caro.",
+            "Porque Faithfulness mede velocidade da internet."
+          ],
+          "correctIndex": 0,
+          "explanation": "Separar retrieval e geração evita mexer no prompt quando o problema real estava nos chunks ou no buscador."
+        },
+        {
+          "id": "w03-q2",
+          "question": "Por que reservar pelo menos 15% do Golden Dataset para perguntas SEM resposta na base?",
+          "options": [
+            "Para testar se a IA sabe se abster ('não encontrei') em vez de alucinar respostas.",
+            "Para economizar linhas no arquivo JSON.",
+            "Para confundir o time comercial.",
+            "Porque a LGPD exige exatamente 15 perguntas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Medir a taxa de abstenção correta garante que o assistente não inventa prazos, preços ou cláusulas quando falta informação."
+        },
+        {
+          "id": "w04-q1",
+          "question": "Em observabilidade (Langfuse / OpenTelemetry), o que é um Span dentro de um Trace?",
+          "options": [
+            "Um erro fatal do servidor.",
+            "Cada etapa individual cronometrada (ex.: RBAC, busca, rerank, chamada LLM) dentro de uma requisição completa.",
+            "Um tipo de banco vetorial.",
+            "Uma licença de software."
+          ],
+          "correctIndex": 1,
+          "explanation": "O Trace representa a jornada inteira da pergunta; cada Span mede tempo, entrada, saída e custo de uma subetapa."
+        },
+        {
+          "id": "w04-q2",
+          "question": "O que mede a métrica TTFT (Time to First Token)?",
+          "options": [
+            "O tempo total para indexar 1 milhão de PDFs.",
+            "O tempo que o usuário espera até a primeira palavra da resposta começar a aparecer na tela.",
+            "O total de tokens pagos no ano.",
+            "O tempo de validade do crachá JWT."
+          ],
+          "correctIndex": 1,
+          "explanation": "TTFT governa a percepção de velocidade do usuário no chat."
+        },
+        {
+          "id": "w05-q1",
+          "question": "Qual o cuidado de segurança OBRIGATÓRIO ao ativar Cache Semântico em um RAG corporativo?",
+          "options": [
+            "Usar o mesmo cache global para toda a empresa.",
+            "Particionar o cache por tenant/cargo (RBAC) para nunca servir resposta da Diretoria para outro perfil.",
+            "Guardar o cache em arquivo TXT público.",
+            "Desativar o monitoramento de custos."
+          ],
+          "correctIndex": 1,
+          "explanation": "Um cache semântico compartilhado sem isolamento de RBAC vira um furo grave de vazamento entre setores."
+        },
+        {
+          "id": "w05-q2",
+          "question": "Como o Model Routing reduz drasticamente a conta mensal de IA?",
+          "options": [
+            "Enviando tarefas simples para modelos menores/baratos e reservando modelos frontier para raciocínio complexo.",
+            "Respondendo sempre com textos vazios.",
+            "Desligando o sistema à tarde.",
+            "Usando o modelo mais caro em todas as etapas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Roteamento inteligente alinha o custo do modelo à real complexidade de cada pedido."
+        },
+        {
+          "id": "w06-q1",
+          "question": "O que são PII (Informações Pessoalmente Identificáveis) no contexto da LGPD?",
+          "options": [
+            "Códigos de peças de alumínio.",
+            "Dados que identificam pessoas físicas como CPF, RG, nome completo, e-mail, telefone e salário.",
+            "Nomes de bibliotecas Python.",
+            "Métricas de latência do servidor."
+          ],
+          "correctIndex": 1,
+          "explanation": "PII requer proteção legal rigorosa pela LGPD e não deve trafegar exposto para APIs de terceiros ou logs sem controle."
+        },
+        {
+          "id": "w06-q2",
+          "question": "O que faz um middleware DLP (como Microsoft Presidio) com pseudonimização reversível?",
+          "options": [
+            "Substitui dados sensíveis por etiquetas seguras antes de enviar à IA/logs e restaura apenas na tela autorizada.",
+            "Deleta o banco de dados inteiro após cada consulta.",
+            "Publica o relatório no LinkedIn.",
+            "Aumenta o limite de tokens do modelo."
+          ],
+          "correctIndex": 0,
+          "explanation": "A IA externa resolve a tarefa vendo apenas placeholders (<CPF_1>), garantindo conformidade e privacidade."
+        }
+      ]
+    },
+    {
+      "id": "exam-fase-2",
+      "type": "phase",
+      "phaseId": "fase-2",
+      "title": "Prova de Fechamento — Fase 2 (Agentes, Serving & Fine-Tuning)",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w09-q1",
+          "question": "Qual a regra de ouro entre usar um workflow determinístico (fluxo fixo) vs. um agente autônomo?",
+          "options": [
+            "Use fluxo fixo sempre que o caminho for previsível; use agente apenas quando o fluxo realmente exigir decisões dinâmicas.",
+            "Use sempre o máximo de agentes possível.",
+            "Nunca use fluxos fixos em empresas.",
+            "Agentes são sempre mais baratos que fluxos fixos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Workflows determinísticos são mais baratos, rápidos e previsíveis; autonomia só se justifica quando o problema varia dinamicamente."
+        },
+        {
+          "id": "w09-q2",
+          "question": "Por que modelar agentes como grafos de estado (LangGraph) com limite de iterações e checkpoints?",
+          "options": [
+            "Para evitar loops infinitos que queimam dinheiro e permitir retomar tarefas longas após falhas sem recomeçar do zero.",
+            "Para deixar o código mais complexo.",
+            "Para eliminar o banco de dados.",
+            "Para impedir o uso de ferramentas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Controle de estado, limites explícitos e persistência tornam agentes governáveis em produção."
+        },
+        {
+          "id": "w10-q1",
+          "question": "Quando o padrão Human-in-the-Loop (HITL) é obrigatório em agentes corporativos?",
+          "options": [
+            "Em ações com efeito colateral no mundo real (enviar e-mail externo, aprovar descontos, alterar/apagar registros).",
+            "Em toda consulta simples de leitura.",
+            "Apenas para mudar a cor do botão.",
+            "Nunca, agentes devem agir 100% sozinhos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Leitura pode ser autônoma sob RBAC; escrita e ações externas críticas exigem validação humana."
+        },
+        {
+          "id": "w10-q2",
+          "question": "Qual o papel conjunto do Kill Switch e da Trilha de Auditoria Imutável?",
+          "options": [
+            "Parar imediatamente ações autônomas em incidentes e provar quem aprovou cada ação e com quais dados.",
+            "Acelerar a placa de vídeo.",
+            "Substituir o login de usuário.",
+            "Apagar evidências de erro."
+          ],
+          "correctIndex": 0,
+          "explanation": "Controles de emergência e rastreabilidade são exigências básicas de risco operacional e compliance."
+        },
+        {
+          "id": "w11-q1",
+          "question": "Por que o MCP (Model Context Protocol) é comparado ao 'USB-C' dos agentes de IA?",
+          "options": [
+            "Porque padroniza a conexão entre modelos/agentes e ferramentas corporativas, evitando reescrever conectores sob medida.",
+            "Porque exige um cabo físico no servidor.",
+            "Porque funciona apenas em celulares.",
+            "Porque substitui o protocolo HTTP da internet."
+          ],
+          "correctIndex": 0,
+          "explanation": "MCP reduz acoplamento e custo de manutenção ao criar um contrato único para tools, resources e prompts."
+        },
+        {
+          "id": "w11-q2",
+          "question": "Quais controles de segurança uma ferramenta exposta em um MCP Server precisa ter?",
+          "options": [
+            "Validação estrita de parâmetros (JSON Schema), autorização por escopo/RBAC e logs de auditoria.",
+            "Aceitar qualquer comando SQL livre vindo do LLM.",
+            "Rodar sempre com permissão de superusuário.",
+            "Não registrar quem chamou a ferramenta."
+          ],
+          "correctIndex": 0,
+          "explanation": "Ferramentas de agentes nunca podem confiar cegamente nos argumentos gerados pelo modelo."
+        },
+        {
+          "id": "w12-q1",
+          "question": "Qual a diferença entre memória de curto prazo, episódica e semântica em agentes?",
+          "options": [
+            "Curto prazo = conversa atual; Episódica = histórico/preferências passadas do usuário; Semântica = base de conhecimento geral.",
+            "Todas significam o mesmo que memória RAM.",
+            "Episódica serve apenas para vídeos.",
+            "Semântica apaga após 5 minutos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Separar camadas de memória permite personalização segura sem poluir a janela de contexto."
+        },
+        {
+          "id": "w12-q2",
+          "question": "O que os Trajectory Evals medem que a avaliação da resposta final sozinha não vê?",
+          "options": [
+            "Se o agente escolheu as ferramentas certas, na ordem certa e sem desperdício de passos/custo.",
+            "Apenas a ortografia da resposta final.",
+            "A velocidade da placa de rede.",
+            "O número de usuários cadastrados."
+          ],
+          "correctIndex": 0,
+          "explanation": "Um agente pode acertar a resposta final por sorte depois de chamar 5 ferramentas erradas — trajectory evals pegam isso."
+        },
+        {
+          "id": "w13-q1",
+          "question": "Por que o vLLM supera ferramentas individuais (como Ollama) ao atender 30 usuários simultâneos?",
+          "options": [
+            "Por causa do Continuous Batching e PagedAttention, que processam múltiplos pedidos em paralelo otimizando a VRAM.",
+            "Porque não usa placa de vídeo.",
+            "Porque limita o uso a 1 pessoa por vez.",
+            "Porque reduz o texto para 10 palavras."
+          ],
+          "correctIndex": 0,
+          "explanation": "Motores de serving industrial maximizam throughput concorrente e reduzem desperdício de memória de KV Cache."
+        },
+        {
+          "id": "w13-q2",
+          "question": "Por que calcular a VRAM de produção olhando apenas o tamanho do arquivo do modelo dá erro?",
+          "options": [
+            "Porque cada usuário simultâneo consome memória extra de KV Cache proporcional ao tamanho do contexto aberto.",
+            "Porque arquivos de modelo duplicam no HD.",
+            "Porque a VRAM não guarda o modelo.",
+            "Porque o KV Cache fica só no navegador do cliente."
+          ],
+          "correctIndex": 0,
+          "explanation": "Sob concorrência, o KV Cache cresce rapidamente e causa erro OOM se não for dimensionado."
+        },
+        {
+          "id": "w14-q1",
+          "question": "Quando escolher RAG vs. Fine-Tuning?",
+          "options": [
+            "RAG para conhecimento factual que muda com frequência (preços, manuais); Fine-Tuning para estilo, formato rígido ou habilidade especializada.",
+            "Fine-Tuning para atualizar preços todo dia.",
+            "RAG apenas para treinar pesos da rede neural.",
+            "São técnicas idênticas."
+          ],
+          "correctIndex": 0,
+          "explanation": "Usar fine-tuning como banco de fatos é caro e desatualiza rápido; RAG resolve conhecimento dinâmico."
+        },
+        {
+          "id": "w14-q2",
+          "question": "Como funciona a Destilação de Conhecimento usando traces do Langfuse?",
+          "options": [
+            "Você cura exemplos excelentes gerados por um modelo frontier ('professor') e treina um SLM ('aluno') rápido e barato para replicá-los.",
+            "Você apaga todos os traces antigos.",
+            "Você mistura respostas erradas para confundir o aluno.",
+            "Você roda o modelo grande sem GPU."
+          ],
+          "correctIndex": 0,
+          "explanation": "Seus próprios traces bem avaliados em produção viram o melhor dataset de destilação."
+        }
+      ]
+    },
+    {
+      "id": "exam-fase-3",
+      "type": "phase",
+      "phaseId": "fase-3",
+      "title": "Prova de Fechamento — Fase 3 (Cloud Enterprise & Segurança)",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w17-q1",
+          "question": "Por que grandes corporações exigem Azure AI Foundry ou AWS Bedrock com Private Endpoints?",
+          "options": [
+            "Para que prompts e dados corporativos trafeguem apenas em rede privada fechada, sob contrato jurídico e auditoria.",
+            "Porque a internet pública é mais cara.",
+            "Porque modelos não rodam fora da Azure.",
+            "Para eliminar a necessidade de RBAC."
+          ],
+          "correctIndex": 0,
+          "explanation": "Isolamento de rede (VPC/VNet) e garantias contratuais de não retenção/treino são pré-requisitos de InfoSec."
+        },
+        {
+          "id": "w17-q2",
+          "question": "O que substitui chaves de API estáticas coladas no código em arquiteturas corporativas?",
+          "options": [
+            "IAM com Princípio do Menor Privilégio e Identidades Gerenciadas (Managed Identities / IAM Roles).",
+            "Salvar a senha em comentário do código.",
+            "Compartilhar a chave no grupo de WhatsApp.",
+            "Usar a mesma senha para toda a empresa."
+          ],
+          "correctIndex": 0,
+          "explanation": "Credenciais temporárias gerenciadas pela nuvem eliminam o risco de vazamento de chaves fixas."
+        },
+        {
+          "id": "w17-q3",
+          "question": "Por que saber desenhar um diagrama de arquitetura zero-trust acelera aprovações?",
+          "options": [
+            "Porque times de InfoSec conseguem auditar rapidamente cada fronteira de rede, autenticação e armazenamento de dados.",
+            "Porque dispensa programar o backend.",
+            "Porque reduz o tamanho do modelo.",
+            "Apenas por estética."
+          ],
+          "correctIndex": 0,
+          "explanation": "Clareza arquitetural reduz meses de atrito com segurança da informação."
+        },
+        {
+          "id": "w18-q1",
+          "question": "Qual a diferença prática de usar CMK/KMS (Chave Gerenciada pelo Cliente)?",
+          "options": [
+            "A própria empresa controla a chave que criptografa seus dados, podendo revogar acesso se necessário em auditorias.",
+            "Dispensa senhas de usuários.",
+            "Aumenta a velocidade da busca vetorial.",
+            "Serve apenas para enviar e-mails."
+          ],
+          "correctIndex": 0,
+          "explanation": "CMK/KMS atende requisitos rigorosos de soberania e conformidade (ISO 27001 / SOC 2)."
+        },
+        {
+          "id": "w18-q2",
+          "question": "Por que provisionar nuvem com IaC (Terraform ou Bicep) e Budgets ativos?",
+          "options": [
+            "Garante ambientes reproduzíveis sem erro manual, rastreáveis no Git e protegidos contra sustos na fatura.",
+            "Para gastar mais tempo clicando no painel web.",
+            "Para impedir que outros engenheiros entendam a infra.",
+            "Porque nuvens não têm interface gráfica."
+          ],
+          "correctIndex": 0,
+          "explanation": "IaC traz governança, repetibilidade e teardown rápido em laboratórios e produção."
+        },
+        {
+          "id": "w18-q3",
+          "question": "Na decisão On-Premises vs. Cloud Privada, qual a diferença entre CAPEX e OPEX?",
+          "options": [
+            "CAPEX é investimento inicial alto em compra de hardware próprio; OPEX é despesa operacional mensal sob demanda na nuvem.",
+            "CAPEX é sempre gratuito.",
+            "OPEX exige comprar prédio próprio.",
+            "São sinônimos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Entender CAPEX vs. OPEX permite alinhar a recomendação técnica à estratégia financeira da empresa."
+        },
+        {
+          "id": "w19-q1",
+          "question": "Como funciona um ataque de Prompt Injection Indireto em um sistema RAG?",
+          "options": [
+            "O atacante esconde instruções maliciosas dentro de um documento/PDF externo que será recuperado e lido pelo LLM.",
+            "O atacante quebra fisicamente o servidor.",
+            "O usuário esquece a senha do Wi-Fi.",
+            "O banco de dados fica sem espaço em disco."
+          ],
+          "correctIndex": 0,
+          "explanation": "Dados recuperados nunca são confiáveis; sem separação entre dados e instruções, um PDF malicioso pode sequestrar o agente."
+        },
+        {
+          "id": "w19-q2",
+          "question": "Qual o objetivo do Red Teaming automatizado (Promptfoo / Garak) baseado no OWASP LLM Top 10?",
+          "options": [
+            "Descobrir vulnerabilidades de injeção, vazamento e abuso de ferramentas antes de o atacante real encontrá-las.",
+            "Decorar a tela do sistema de vermelho.",
+            "Aumentar a velocidade de download.",
+            "Substituir o firewall da empresa."
+          ],
+          "correctIndex": 0,
+          "explanation": "Testes ofensivos sistemáticos transformam segurança de IA em evidência mensurável."
+        },
+        {
+          "id": "w19-q3",
+          "question": "O que significa a falha 'Excessive Agency' no OWASP Top 10 for LLM?",
+          "options": [
+            "Dar a um agente mais permissões, ferramentas ou autonomia de escrita do que ele realmente precisa.",
+            "Contratar muitas agências de marketing.",
+            "Usar busca híbrida com reranking.",
+            "Fazer cache semântico."
+          ],
+          "correctIndex": 0,
+          "explanation": "Princípio do menor privilégio também vale para as ferramentas e ações de agentes autônomos."
+        },
+        {
+          "id": "w20-q1",
+          "question": "O que significa 'Defesa em Profundidade' em aplicações de IA?",
+          "options": [
+            "Empilhar múltiplas camadas independentes (Input Guardrails, RBAC no banco, Sandbox de ferramentas, bloqueio de egress e Output Guardrails).",
+            "Confiar apenas em uma frase forte no system prompt.",
+            "Esconder o código-fonte sem testar.",
+            "Desligar a internet do escritório inteiro."
+          ],
+          "correctIndex": 0,
+          "explanation": "Se uma camada falhar diante de um ataque inédito, as camadas seguintes impedem o dano."
+        },
+        {
+          "id": "w20-q2",
+          "question": "Por que repetir exatamente a mesma bateria de Red Teaming após aplicar as correções?",
+          "options": [
+            "Para provar com números de 'antes e depois' que as vulnerabilidades críticas foram realmente eliminadas.",
+            "Para gastar créditos da API.",
+            "Porque o Promptfoo apaga a primeira rodada.",
+            "Apenas para cumprir tabela."
+          ],
+          "correctIndex": 0,
+          "explanation": "Comparativo auditável de queda na taxa de sucesso de ataques é prova executiva de maturidade."
+        },
+        {
+          "id": "w20-q3",
+          "question": "O que não pode faltar em um Relatório Executivo de Red Teaming para CTO/CISO?",
+          "options": [
+            "Escopo atacado, taxa de bloqueio antes/depois, severidade das falhas mitigadas e riscos residuais monitorados.",
+            "500 páginas de logs brutos sem resumo.",
+            "Apenas elogios à ferramenta.",
+            "Senhas dos usuários de teste."
+          ],
+          "correctIndex": 0,
+          "explanation": "Liderança técnica precisa de síntese clara de risco e evidência de remediação."
+        }
+      ]
+    },
+    {
+      "id": "exam-fase-4",
+      "type": "phase",
+      "phaseId": "fase-4",
+      "title": "Prova de Fechamento — Fase 4 (Governança, FinOps & Certificação)",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "w21-q1",
+          "question": "Quais são as 4 funções centrais do NIST AI Risk Management Framework (AI RMF)?",
+          "options": [
+            "Governar (Govern), Mapear (Map), Medir (Measure) e Gerenciar (Manage).",
+            "Codar, Subir, Esquecer e Torcer.",
+            "Buscar, Cortar, Salvar e Imprimir.",
+            "Comprar, Alugar, Vender e Fechar."
+          ],
+          "correctIndex": 0,
+          "explanation": "O NIST AI RMF fornece um ciclo contínuo de governança que se encaixa diretamente com a ISO/IEC 42001."
+        },
+        {
+          "id": "w21-q2",
+          "question": "Para que serve um AI System Card (a 'bula' do sistema de IA)?",
+          "options": [
+            "Documentar finalidade, limites de uso, dados permitidos, métricas de eval, riscos conhecidos e o responsável humano.",
+            "Servir como cartão de visitas pessoal.",
+            "Substituir o banco PostgreSQL.",
+            "Aumentar o tamanho dos embeddings."
+          ],
+          "correctIndex": 0,
+          "explanation": "System Cards dão transparência e responsabilização clara para auditorias e usuários internos."
+        },
+        {
+          "id": "w21-q3",
+          "question": "Qual a utilidade prática de um Go-Live Gate de 1 página?",
+          "options": [
+            "Garantir que nenhum projeto de IA vá para produção sem cumprir critérios mínimos de RBAC, DLP, Evals, FinOps e dono responsável.",
+            "Atrasar todos os projetos indefinidamente.",
+            "Eliminar testes de software.",
+            "Proibir o uso de IA na empresa."
+          ],
+          "correctIndex": 0,
+          "explanation": "Um gate objetivo padroniza a barra de qualidade e protege a empresa sem criar burocracia paralisante."
+        },
+        {
+          "id": "w22-q1",
+          "question": "Qual a estratégia mais eficaz para combater o Shadow AI em uma empresa?",
+          "options": [
+            "Criar Política de Uso clara (semáforo Verde/Amarelo/Vermelho) + oferecer uma ferramenta corporativa segura e fácil de usar.",
+            "Apenas mandar um e-mail proibindo IA sem dar alternativa.",
+            "Ignorar o problema.",
+            "Bloquear o acesso à internet de todos os funcionários."
+          ],
+          "correctIndex": 0,
+          "explanation": "Proibição pura empurra o uso para o celular pessoal; governança + alternativa segura resolve na raiz."
+        },
+        {
+          "id": "w22-q2",
+          "question": "Na matriz Build vs. Buy, quando faz mais sentido CONSTRUIR (Build) em vez de COMPRAR pronto (Buy)?",
+          "options": [
+            "Quando o fluxo é diferencial competitivo central da empresa ou exige sigilo/integração sob medida que SaaS comum não atende.",
+            "Para tudo, incluindo chat de reuniões e correção ortográfica.",
+            "Nunca vale construir nada.",
+            "Apenas quando o time não tem tempo."
+          ],
+          "correctIndex": 0,
+          "explanation": "Comprar commodity e construir o diferencial maximiza velocidade e retorno sobre o capital."
+        },
+        {
+          "id": "w22-q3",
+          "question": "Como vencer resistência cultural nos primeiros 90 dias de adoção de IA?",
+          "options": [
+            "Começar por uma dor repetitiva real da equipe com apoio de campeões internos e medir horas economizadas visíveis.",
+            "Impor o uso sem treinamento nem escuta.",
+            "Substituir todos os processos no dia 1.",
+            "Falar apenas em termos matemáticos complexos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Vitórias rápidas em tarefas odiadas geram tração orgânica e confiança na equipe."
+        },
+        {
+          "id": "w23-q1",
+          "question": "Se um projeto de IA tem TCO anual de R$ 80 mil e gera R$ 20 mil/mês de economia comprovada, qual o Payback?",
+          "options": [
+            "4 meses (e ROI expressivo já no primeiro ano).",
+            "4 anos.",
+            "12 meses exatos.",
+            "Não tem payback."
+          ],
+          "correctIndex": 0,
+          "explanation": "80 mil divididos por 20 mil/mês = 4 meses para se pagar, gerando R$ 160 mil líquidos nos 8 meses restantes do ano 1."
+        },
+        {
+          "id": "w23-q2",
+          "question": "Qual o papel estratégico de certificações como Azure AI-102, AWS ou ISO 42001 na carreira de Gestor de IA?",
+          "options": [
+            "Furar filtros corporativos de RH e validar externamente domínio técnico/governança para cargos acima de R$ 22k.",
+            "Substituir totalmente a necessidade de portfólio prático.",
+            "Garantir emprego sem entrevista.",
+            "Servir apenas para quem nunca trabalhou."
+          ],
+          "correctIndex": 0,
+          "explanation": "A combinação vencedora é Portfólio com casos reais + 1 ou 2 certificações de alto peso."
+        },
+        {
+          "id": "w23-q3",
+          "question": "Qual a estrutura ideal de uma apresentação executiva de 6 slides do Projeto-Âncora?",
+          "options": [
+            "Dor de negócio → Arquitetura → Segurança (RBAC/Red Team) → Qualidade (Evals) → FinOps/ROI → Governança.",
+            "6 slides cheios de código Python em fonte pequena.",
+            "Apenas o logo do projeto e o preço da GPU.",
+            "Somente teoria de artigos acadêmicos."
+          ],
+          "correctIndex": 0,
+          "explanation": "Narrativa focada em risco, qualidade e retorno financeiro fala direto com quem decide contratação e orçamento."
+        },
+        {
+          "id": "w24-q1",
+          "question": "Qual a maior diferença entre um 'entusiasta de prompt' e um Gestor/Arquiteto de IA contratado acima de R$ 22 mil?",
+          "options": [
+            "Domínio de sistemas confiáveis em produção: segurança (RBAC/OWASP), avaliação mensurável (Evals), FinOps, governança e ROI.",
+            "Saber decorar 200 prompts prontos.",
+            "Usar apenas ferramentas gratuitas sem controle.",
+            "Nunca conversar com diretoria ou área comercial."
+          ],
+          "correctIndex": 0,
+          "explanation": "Empresas pagam alto por quem tira IA do protótipo e garante segurança, previsibilidade e retorno financeiro."
+        },
+        {
+          "id": "w24-q2",
+          "question": "Qual a forma mais eficiente de abrir conversas para vagas de liderança em IA além de portais de emprego?",
+          "options": [
+            "Abordagem direta a CEOs/Diretores com diagnóstico curto de uma dor real do setor + portfólio com cases e vídeos de 90s.",
+            "Enviar o mesmo currículo genérico para 500 vagas sem portfólio.",
+            "Esperar anos antes de mostrar qualquer projeto.",
+            "Esconder experiência prévia comercial e de negócios."
+          ],
+          "correctIndex": 0,
+          "explanation": "Combinar visão comercial real com entregas técnicas auditáveis cria posicionamento raro e imediato."
+        },
+        {
+          "id": "w24-q3",
+          "question": "Por que usar o NotebookLM como simulador de entrevista técnica e executiva na Semana 24?",
+          "options": [
+            "Para treinar responder objeções reais de CTO, Jurídico e CFO cruzando a teoria oficial com os números do seu próprio projeto.",
+            "Para decorar respostas robóticas.",
+            "Para evitar estudar o próprio código.",
+            "Apenas para gerar música."
+          ],
+          "correctIndex": 0,
+          "explanation": "Praticar defesa oral sob pressão consolida o vocabulário de liderança antes das entrevistas reais."
+        }
+      ]
+    }
+  ],
+  "finalExam": {
+    "id": "exam-final",
+    "type": "final",
+    "phaseId": "all",
+    "title": "Prova Final — Academia Horizonte IA (Arquitetura, Segurança, FinOps e Gestão)",
+    "passingScore": 70,
+    "questions": [
+      {
+        "id": "w01-q1",
+        "question": "Na Empresa Horizonte, um vendedor cola um manual inteiro de 200 páginas no chat (context window) para tirar uma dúvida sobre uma regra da página 110. Qual problema clássico ocorre?",
+        "options": [
+          "O modelo foca no começo e no fim e perde precisão no meio (Lost in the Middle).",
+          "O banco de dados apaga automaticamente as páginas pares do arquivo.",
+          "A IA traduz o manual para inglês antes de responder.",
+          "O modelo trava apenas se o texto tiver menos de 500 letras."
+        ],
+        "correctIndex": 0,
+        "explanation": "Em textos muito longos, LLMs sofrem do fenômeno 'Lost in the Middle': dão mais atenção ao início e ao fim e perdem detalhes no miolo, além de ficarem mais lentos e caros."
+      },
+      {
+        "id": "w01-q2",
+        "question": "Em um sistema RAG, a IA errou o prazo de garantia. Ao investigar, você vê que o buscador encontrou a página CERTA do manual, mas a IA interpretou errado e inventou outro número. Onde foi a falha?",
+        "options": [
+          "Na etapa de fatiar o documento (Chunking).",
+          "Na etapa de escrever a resposta final (Generation).",
+          "No índice HNSW do banco de dados.",
+          "No crachá JWT do usuário."
+        ],
+        "correctIndex": 1,
+        "explanation": "O RAG tem duas etapas: Busca (Retrieval) e Resposta (Generation). Se a página certa chegou até a IA e mesmo assim ela inventou um número, o erro foi na etapa de Geração."
+      },
+      {
+        "id": "w02-q1",
+        "question": "Por que escrever 'nunca revele salários' no system prompt NÃO garante segurança corporativa?",
+        "options": [
+          "Porque usuários podem enganar o modelo com frases maliciosas (prompt injection) se o dado chegar ao contexto.",
+          "Porque a IA não sabe ler português.",
+          "Porque o system prompt apaga o banco de dados.",
+          "Porque o JWT impede usar system prompts."
+        ],
+        "correctIndex": 0,
+        "explanation": "Segurança de verdade bloqueia o dado antes de chegar ao modelo; instruções em texto podem ser contornadas por prompt injection."
+      },
+      {
+        "id": "w02-q2",
+        "question": "O que acontece se você filtrar permissões de cargo DEPOIS da busca vetorial (post-filtering)?",
+        "options": [
+          "O banco fica mais seguro e mais rápido.",
+          "Os top-5 resultados podem vir todos da Diretoria, serem apagados no filtro e o vendedor ver tela vazia mesmo existindo docs públicos.",
+          "O vendedor recebe automaticamente permissão de Diretoria.",
+          "As tabelas do PDF se juntam sozinhas."
+        ],
+        "correctIndex": 1,
+        "explanation": "Post-filtering destrói o recall quando documentos restritos dominam o topo; o correto é pre-filtering via RLS/ACL antes da busca."
+      },
+      {
+        "id": "w03-q1",
+        "question": "Por que separar métricas de Retrieval (Recall@K, MRR) das métricas de Geração (Faithfulness)?",
+        "options": [
+          "Para saber exatamente se o erro foi do buscador (não achou a página) ou do LLM (inventou resposta).",
+          "Porque Retrieval só funciona no Windows.",
+          "Para deixar o sistema mais caro.",
+          "Porque Faithfulness mede velocidade da internet."
+        ],
+        "correctIndex": 0,
+        "explanation": "Separar retrieval e geração evita mexer no prompt quando o problema real estava nos chunks ou no buscador."
+      },
+      {
+        "id": "w09-q1",
+        "question": "Qual a regra de ouro entre usar um workflow determinístico (fluxo fixo) vs. um agente autônomo?",
+        "options": [
+          "Use fluxo fixo sempre que o caminho for previsível; use agente apenas quando o fluxo realmente exigir decisões dinâmicas.",
+          "Use sempre o máximo de agentes possível.",
+          "Nunca use fluxos fixos em empresas.",
+          "Agentes são sempre mais baratos que fluxos fixos."
+        ],
+        "correctIndex": 0,
+        "explanation": "Workflows determinísticos são mais baratos, rápidos e previsíveis; autonomia só se justifica quando o problema varia dinamicamente."
+      },
+      {
+        "id": "w09-q2",
+        "question": "Por que modelar agentes como grafos de estado (LangGraph) com limite de iterações e checkpoints?",
+        "options": [
+          "Para evitar loops infinitos que queimam dinheiro e permitir retomar tarefas longas após falhas sem recomeçar do zero.",
+          "Para deixar o código mais complexo.",
+          "Para eliminar o banco de dados.",
+          "Para impedir o uso de ferramentas."
+        ],
+        "correctIndex": 0,
+        "explanation": "Controle de estado, limites explícitos e persistência tornam agentes governáveis em produção."
+      },
+      {
+        "id": "w10-q1",
+        "question": "Quando o padrão Human-in-the-Loop (HITL) é obrigatório em agentes corporativos?",
+        "options": [
+          "Em ações com efeito colateral no mundo real (enviar e-mail externo, aprovar descontos, alterar/apagar registros).",
+          "Em toda consulta simples de leitura.",
+          "Apenas para mudar a cor do botão.",
+          "Nunca, agentes devem agir 100% sozinhos."
+        ],
+        "correctIndex": 0,
+        "explanation": "Leitura pode ser autônoma sob RBAC; escrita e ações externas críticas exigem validação humana."
+      },
+      {
+        "id": "w10-q2",
+        "question": "Qual o papel conjunto do Kill Switch e da Trilha de Auditoria Imutável?",
+        "options": [
+          "Parar imediatamente ações autônomas em incidentes e provar quem aprovou cada ação e com quais dados.",
+          "Acelerar a placa de vídeo.",
+          "Substituir o login de usuário.",
+          "Apagar evidências de erro."
+        ],
+        "correctIndex": 0,
+        "explanation": "Controles de emergência e rastreabilidade são exigências básicas de risco operacional e compliance."
+      },
+      {
+        "id": "w11-q1",
+        "question": "Por que o MCP (Model Context Protocol) é comparado ao 'USB-C' dos agentes de IA?",
+        "options": [
+          "Porque padroniza a conexão entre modelos/agentes e ferramentas corporativas, evitando reescrever conectores sob medida.",
+          "Porque exige um cabo físico no servidor.",
+          "Porque funciona apenas em celulares.",
+          "Porque substitui o protocolo HTTP da internet."
+        ],
+        "correctIndex": 0,
+        "explanation": "MCP reduz acoplamento e custo de manutenção ao criar um contrato único para tools, resources e prompts."
+      },
+      {
+        "id": "w17-q1",
+        "question": "Por que grandes corporações exigem Azure AI Foundry ou AWS Bedrock com Private Endpoints?",
+        "options": [
+          "Para que prompts e dados corporativos trafeguem apenas em rede privada fechada, sob contrato jurídico e auditoria.",
+          "Porque a internet pública é mais cara.",
+          "Porque modelos não rodam fora da Azure.",
+          "Para eliminar a necessidade de RBAC."
+        ],
+        "correctIndex": 0,
+        "explanation": "Isolamento de rede (VPC/VNet) e garantias contratuais de não retenção/treino são pré-requisitos de InfoSec."
+      },
+      {
+        "id": "w17-q2",
+        "question": "O que substitui chaves de API estáticas coladas no código em arquiteturas corporativas?",
+        "options": [
+          "IAM com Princípio do Menor Privilégio e Identidades Gerenciadas (Managed Identities / IAM Roles).",
+          "Salvar a senha em comentário do código.",
+          "Compartilhar a chave no grupo de WhatsApp.",
+          "Usar a mesma senha para toda a empresa."
+        ],
+        "correctIndex": 0,
+        "explanation": "Credenciais temporárias gerenciadas pela nuvem eliminam o risco de vazamento de chaves fixas."
+      },
+      {
+        "id": "w17-q3",
+        "question": "Por que saber desenhar um diagrama de arquitetura zero-trust acelera aprovações?",
+        "options": [
+          "Porque times de InfoSec conseguem auditar rapidamente cada fronteira de rede, autenticação e armazenamento de dados.",
+          "Porque dispensa programar o backend.",
+          "Porque reduz o tamanho do modelo.",
+          "Apenas por estética."
+        ],
+        "correctIndex": 0,
+        "explanation": "Clareza arquitetural reduz meses de atrito com segurança da informação."
+      },
+      {
+        "id": "w18-q1",
+        "question": "Qual a diferença prática de usar CMK/KMS (Chave Gerenciada pelo Cliente)?",
+        "options": [
+          "A própria empresa controla a chave que criptografa seus dados, podendo revogar acesso se necessário em auditorias.",
+          "Dispensa senhas de usuários.",
+          "Aumenta a velocidade da busca vetorial.",
+          "Serve apenas para enviar e-mails."
+        ],
+        "correctIndex": 0,
+        "explanation": "CMK/KMS atende requisitos rigorosos de soberania e conformidade (ISO 27001 / SOC 2)."
+      },
+      {
+        "id": "w18-q2",
+        "question": "Por que provisionar nuvem com IaC (Terraform ou Bicep) e Budgets ativos?",
+        "options": [
+          "Garante ambientes reproduzíveis sem erro manual, rastreáveis no Git e protegidos contra sustos na fatura.",
+          "Para gastar mais tempo clicando no painel web.",
+          "Para impedir que outros engenheiros entendam a infra.",
+          "Porque nuvens não têm interface gráfica."
+        ],
+        "correctIndex": 0,
+        "explanation": "IaC traz governança, repetibilidade e teardown rápido em laboratórios e produção."
+      },
+      {
+        "id": "w21-q1",
+        "question": "Quais são as 4 funções centrais do NIST AI Risk Management Framework (AI RMF)?",
+        "options": [
+          "Governar (Govern), Mapear (Map), Medir (Measure) e Gerenciar (Manage).",
+          "Codar, Subir, Esquecer e Torcer.",
+          "Buscar, Cortar, Salvar e Imprimir.",
+          "Comprar, Alugar, Vender e Fechar."
+        ],
+        "correctIndex": 0,
+        "explanation": "O NIST AI RMF fornece um ciclo contínuo de governança que se encaixa diretamente com a ISO/IEC 42001."
+      },
+      {
+        "id": "w21-q2",
+        "question": "Para que serve um AI System Card (a 'bula' do sistema de IA)?",
+        "options": [
+          "Documentar finalidade, limites de uso, dados permitidos, métricas de eval, riscos conhecidos e o responsável humano.",
+          "Servir como cartão de visitas pessoal.",
+          "Substituir o banco PostgreSQL.",
+          "Aumentar o tamanho dos embeddings."
+        ],
+        "correctIndex": 0,
+        "explanation": "System Cards dão transparência e responsabilização clara para auditorias e usuários internos."
+      },
+      {
+        "id": "w21-q3",
+        "question": "Qual a utilidade prática de um Go-Live Gate de 1 página?",
+        "options": [
+          "Garantir que nenhum projeto de IA vá para produção sem cumprir critérios mínimos de RBAC, DLP, Evals, FinOps e dono responsável.",
+          "Atrasar todos os projetos indefinidamente.",
+          "Eliminar testes de software.",
+          "Proibir o uso de IA na empresa."
+        ],
+        "correctIndex": 0,
+        "explanation": "Um gate objetivo padroniza a barra de qualidade e protege a empresa sem criar burocracia paralisante."
+      },
+      {
+        "id": "w22-q1",
+        "question": "Qual a estratégia mais eficaz para combater o Shadow AI em uma empresa?",
+        "options": [
+          "Criar Política de Uso clara (semáforo Verde/Amarelo/Vermelho) + oferecer uma ferramenta corporativa segura e fácil de usar.",
+          "Apenas mandar um e-mail proibindo IA sem dar alternativa.",
+          "Ignorar o problema.",
+          "Bloquear o acesso à internet de todos os funcionários."
+        ],
+        "correctIndex": 0,
+        "explanation": "Proibição pura empurra o uso para o celular pessoal; governança + alternativa segura resolve na raiz."
+      },
+      {
+        "id": "w22-q2",
+        "question": "Na matriz Build vs. Buy, quando faz mais sentido CONSTRUIR (Build) em vez de COMPRAR pronto (Buy)?",
+        "options": [
+          "Quando o fluxo é diferencial competitivo central da empresa ou exige sigilo/integração sob medida que SaaS comum não atende.",
+          "Para tudo, incluindo chat de reuniões e correção ortográfica.",
+          "Nunca vale construir nada.",
+          "Apenas quando o time não tem tempo."
+        ],
+        "correctIndex": 0,
+        "explanation": "Comprar commodity e construir o diferencial maximiza velocidade e retorno sobre o capital."
+      }
+    ]
+  }
+}

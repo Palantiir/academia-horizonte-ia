@@ -1,0 +1,398 @@
+[
+  {
+    "id": "term-01",
+    "term": "RAG (Retrieval-Augmented Generation)",
+    "simpleMeaning": "Buscar primeiro só os trechos certos nos documentos da empresa e só depois pedir para a IA responder.",
+    "analogy": "Prova com consulta usando o índice em vez de decorar a biblioteca inteira.",
+    "interviewPitch": "Usamos RAG para ancorar respostas em dados corporativos atualizados, reduzindo alucinação sem custo de retreino.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-02",
+    "term": "Lost in the Middle",
+    "simpleMeaning": "Falha de atenção da IA que foca no começo e no fim de textos gigantes e ignora o meio.",
+    "analogy": "Ler a primeira e a última página de um livro de 200 páginas e chutar o miolo.",
+    "interviewPitch": "Mesmo com janelas grandes, retrieval preciso evita degradação de acurácia e explosão de custo.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-03",
+    "term": "Chunking",
+    "simpleMeaning": "Fatiar documentos grandes em pedaços menores antes de salvar no banco de busca.",
+    "analogy": "Dividir um manual inteiro em fichas temáticas organizadas.",
+    "interviewPitch": "Definimos estratégia de chunking hierárquico preservando integridade de tabelas e títulos.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-04",
+    "term": "Parsing Estruturado",
+    "simpleMeaning": "Ler PDFs reconhecendo títulos, colunas e tabelas sem misturar o texto.",
+    "analogy": "Desmontar um cardápio mantendo cada prato colado ao seu preço.",
+    "interviewPitch": "Substituímos extração crua por parsing estruturado (Docling) para eliminar perda de dados tabulares.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-05",
+    "term": "Contextual Retrieval",
+    "simpleMeaning": "Colocar uma etiqueta curta de contexto no topo de cada pedaço de texto antes de indexar.",
+    "analogy": "Escrever nome do cliente e ano no alto de cada ficha solta do arquivo.",
+    "interviewPitch": "Contextualizar chunks antes dos embeddings reduz drasticamente falhas de recuperação em documentos densos.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-06",
+    "term": "Busca Vetorial (Embeddings)",
+    "simpleMeaning": "Busca por significado parecido transformando texto em coordenadas matemáticas.",
+    "analogy": "Achar um filme buscando 'aquele do robô solitário' sem lembrar o nome exato.",
+    "interviewPitch": "Embeddings capturam semântica e sinônimos, mas precisam de busca lexical para códigos e identificadores.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-07",
+    "term": "Busca Lexical (BM25)",
+    "simpleMeaning": "Busca por palavra ou código exato, como um Ctrl+F inteligente.",
+    "analogy": "Localizar exatamente o código 'ALU-902' ou nota fiscal #88412.",
+    "interviewPitch": "BM25/tsvector garante alta precisão para códigos de SKU, contratos e termos técnicos exatos.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-08",
+    "term": "Busca Híbrida + RRF",
+    "simpleMeaning": "Rodar busca vetorial e lexical juntas e misturar os dois rankings de forma justa.",
+    "analogy": "Somar a nota de dois especialistas (um de ideias, outro de códigos) num ranking único.",
+    "interviewPitch": "Busca híbrida com Reciprocal Rank Fusion maximiza recall sem depender de ajuste manual de pesos.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-09",
+    "term": "Reranking (Cross-Encoder)",
+    "simpleMeaning": "Um revisor final mais atento que relê pergunta e trechos top-20 lado a lado para ordenar os melhores.",
+    "analogy": "Bibliotecário sênior escolhendo os 3 melhores livros dentre 20 separados na mesa.",
+    "interviewPitch": "Aplicar cross-encoder apenas sobre os top candidatos eleva precisão final com latência controlada.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-10",
+    "term": "HNSW vs. IVFFlat",
+    "simpleMeaning": "Dois tipos de atalhos (índices) no banco pgvector para acelerar buscas em milhares de vetores.",
+    "analogy": "HNSW é uma teia de atalhos super rápida (usa mais RAM); IVFFlat separa em gavetas (mais econômica).",
+    "interviewPitch": "Optamos por HNSW no pgvector visando alta taxa de recall e baixa latência p95 em produção.",
+    "weekNumber": 1,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-11",
+    "term": "Prompt Injection",
+    "simpleMeaning": "Golpe em que alguém escreve frases espertas para enganar a IA e fazê-la ignorar regras.",
+    "analogy": "Tentar convencer um recepcionista a ignorar o protocolo fingindo ser auditor.",
+    "interviewPitch": "Mitigamos prompt injection fora do modelo, aplicando controles determinísticos no banco e guardrails.",
+    "weekNumber": 2,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-12",
+    "term": "Token JWT",
+    "simpleMeaning": "Crachá digital assinado eletronicamente que prova quem é o usuário e qual o cargo dele.",
+    "analogy": "Crachá com chip que abre apenas as salas permitidas do prédio.",
+    "interviewPitch": "Validamos o JWT na camada de API para propagar identidade e escopo de permissão até o banco.",
+    "weekNumber": 2,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-13",
+    "term": "RBAC (Role-Based Access Control)",
+    "simpleMeaning": "Controle de permissões por cargo ou perfil em vez de configurar pessoa por pessoa.",
+    "analogy": "Perfis Operações, Comercial e Diretoria com níveis claros de acesso.",
+    "interviewPitch": "RBAC garante segregação corporativa de documentos sensíveis sem atrito administrativo.",
+    "weekNumber": 2,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-14",
+    "term": "Row-Level Security (RLS)",
+    "simpleMeaning": "Cadeado nativo do PostgreSQL que esconde automaticamente linhas proibidas para aquele usuário.",
+    "analogy": "Tranca automática nas gavetas que o visitante não pode abrir.",
+    "interviewPitch": "Implementamos RLS direto no PostgreSQL para garantir isolamento de dados independente da aplicação.",
+    "weekNumber": 2,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-15",
+    "term": "Pre-filtering vs. Post-filtering",
+    "simpleMeaning": "Filtrar permissões ANTES da busca vetorial (certo) em vez de apagar resultados proibidos depois (errado).",
+    "analogy": "Procurar só na sua estante liberada em vez de trazer 5 livros proibidos e devolver mesa vazia.",
+    "interviewPitch": "Pre-filtering preserva recall sob políticas restritivas e impede vazamento de contexto ao LLM.",
+    "weekNumber": 2,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-16",
+    "term": "Evals",
+    "simpleMeaning": "Provas automatizadas e reproduzíveis para medir qualidade da IA com números em vez de achismo.",
+    "analogy": "Simulado oficial aplicado antes e depois de cada mudança.",
+    "interviewPitch": "Instituímos evals automatizados como critério objetivo para promoção de prompts e modelos.",
+    "weekNumber": 3,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-17",
+    "term": "Golden Dataset",
+    "simpleMeaning": "Lista fixa e curada de 50 a 100 perguntas reais com gabarito e casos de pegadinha.",
+    "analogy": "Caderno oficial de gabarito usado em todas as rodadas de teste.",
+    "interviewPitch": "Mantemos golden datasets versionados incluindo 15%+ de casos de abstenção obrigatória.",
+    "weekNumber": 3,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-18",
+    "term": "Recall@K e MRR",
+    "simpleMeaning": "Métricas para saber se o buscador achou a página certa (Recall@K) e quão no topo ela apareceu (MRR).",
+    "analogy": "Conferir se a resposta certa está entre as 5 primeiras páginas e se veio em 1º lugar.",
+    "interviewPitch": "Separamos métricas de retrieval das de geração para diagnosticar a causa raiz de cada erro.",
+    "weekNumber": 3,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-19",
+    "term": "Faithfulness (Fidelidade)",
+    "simpleMeaning": "Mede se a resposta da IA ficou 100% fiel aos trechos recuperados sem inventar dados.",
+    "analogy": "Conferir se o resumo do aluno não inventou fatos fora do texto-base.",
+    "interviewPitch": "Monitoramos faithfulness via LLM-as-a-judge para manter alucinação abaixo do limite tolerado.",
+    "weekNumber": 3,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-20",
+    "term": "LLM-as-a-Judge",
+    "simpleMeaning": "Usar um modelo forte com rubrica objetiva (Sim/Não) para corrigir automaticamente centenas de respostas.",
+    "analogy": "Corretor automático avaliando redações com checklist rígido.",
+    "interviewPitch": "Escalamos avaliação contínua usando juízes estruturados com saída validada em Pydantic.",
+    "weekNumber": 3,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-21",
+    "term": "Observabilidade (Traces & Spans)",
+    "simpleMeaning": "Raio-X cronometrado de cada etapa de uma pergunta (busca, rerank, modelo, tokens e custo).",
+    "analogy": "Painel da cozinha mostrando quanto tempo o pedido levou em cada estação.",
+    "interviewPitch": "Instrumentamos traces completos no Langfuse seguindo convenções OpenTelemetry para SLA e diagnóstico.",
+    "weekNumber": 4,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-22",
+    "term": "TTFT e p95",
+    "simpleMeaning": "Tempo até a primeira palavra aparecer (TTFT) e tempo sentido pelos 5% pedidos mais lentos (p95).",
+    "analogy": "Quanto tempo o garçom leva para trazer o menu e o tempo dos piores horários de fila.",
+    "interviewPitch": "Acompanhamos TTFT para percepção de fluidez e p95 para garantir experiência estável sob pico.",
+    "weekNumber": 4,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-23",
+    "term": "FinOps de IA",
+    "simpleMeaning": "Controle financeiro detalhado de tokens, custo por consulta, por área e projeção mensal.",
+    "analogy": "Planilha de consumo por quilômetro da frota corporativa.",
+    "interviewPitch": "Aplicamos FinOps de IA para cruzar custo por 1.000 queries contra métricas de qualidade.",
+    "weekNumber": 4,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-24",
+    "term": "ADR (Architecture Decision Record)",
+    "simpleMeaning": "Documento executivo curto (1–2 páginas) registrando o porquê de uma decisão técnica, alternativas e custos.",
+    "analogy": "Ata objetiva explicando à diretoria por que escolhemos a arquitetura X em vez de Y.",
+    "interviewPitch": "Documentamos trade-offs técnicos e financeiros em ADRs para governança e alinhamento executivo.",
+    "weekNumber": 4,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-25",
+    "term": "Cache Semântico",
+    "simpleMeaning": "Guardar respostas prontas por significado parecido para não pagar o LLM de novo em perguntas repetidas.",
+    "analogy": "Mural de respostas frequentes — separado por sala/cargo para não vazar dados.",
+    "interviewPitch": "Cache semântico particionado por tenant/RBAC reduz custos recorrentes sem risco de vazamento.",
+    "weekNumber": 5,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-26",
+    "term": "Model Routing",
+    "simpleMeaning": "Enviar perguntas simples para modelos baratos/locais e reservar modelos frontier para raciocínio complexo.",
+    "analogy": "Usar moto econômica para entregas curtas e caminhão só para carga pesada.",
+    "interviewPitch": "Roteamento dinâmico por complexidade corta custos de API mantendo acurácia em tarefas críticas.",
+    "weekNumber": 5,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-27",
+    "term": "DLP & PII (LGPD)",
+    "simpleMeaning": "Detectar e mascarar dados pessoais (CPF, nome, e-mail) antes de enviar a APIs externas ou gravar em logs.",
+    "analogy": "Passar tarja preta nos dados pessoais antes de mostrar o contrato a terceiros.",
+    "interviewPitch": "Aplicamos middleware DLP (Presidio) com pseudonimização para adequação estrita à LGPD.",
+    "weekNumber": 6,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-28",
+    "term": "Circuit Breaker & Fallback",
+    "simpleMeaning": "Desligar temporariamente uma API com falha e desviar automaticamente para um provedor reserva.",
+    "analogy": "Gerador de hospital que entra em ação no segundo em que a luz da rua cai.",
+    "interviewPitch": "Garantimos continuidade operacional com retry exponencial, circuit breaker e failover multi-provedor.",
+    "weekNumber": 7,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-29",
+    "term": "CI/CD Quality Gates",
+    "simpleMeaning": "Portão automático que roda testes de RBAC, DLP e evals antes de liberar qualquer mudança em produção.",
+    "analogy": "Controle de freio na saída da fábrica travando o carro se houver defeito.",
+    "interviewPitch": "Integramos suítes de segurança e evals ao GitHub Actions para bloquear regressões silenciosas.",
+    "weekNumber": 8,
+    "phaseId": "fase-1"
+  },
+  {
+    "id": "term-30",
+    "term": "LangGraph (Grafo de Estados)",
+    "simpleMeaning": "Construir agentes como um fluxograma controlado com memória de passo e teto de voltas.",
+    "analogy": "Jogo de tabuleiro com casas numeradas e limite de rodadas.",
+    "interviewPitch": "Modelamos agentes como máquinas de estado persistentes para eliminar loops infinitos e controlar custo.",
+    "weekNumber": 9,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-31",
+    "term": "Human-in-the-Loop (HITL) & Kill Switch",
+    "simpleMeaning": "Pausar o agente para aprovação humana em ações críticas e ter um botão de desligamento imediato.",
+    "analogy": "Comandante confirmando manobra crítica + botão vermelho de emergência da fábrica.",
+    "interviewPitch": "Separamos ações de leitura de ações com efeito colateral via HITL, auditoria imutável e kill switch.",
+    "weekNumber": 10,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-32",
+    "term": "MCP (Model Context Protocol)",
+    "simpleMeaning": "Padrão universal para conectar agentes a ferramentas corporativas (ERP, CRM, bancos) sem código duplicado.",
+    "analogy": "Cabo USB-C universal que serve em todos os aparelhos.",
+    "interviewPitch": "Adotamos MCP para desacoplar integrações de ferramentas, com validação JSON Schema e escopo RBAC.",
+    "weekNumber": 11,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-33",
+    "term": "Trajectory Evals",
+    "simpleMeaning": "Avaliar o caminho e as ferramentas que o agente escolheu, não apenas a resposta final.",
+    "analogy": "Avaliar se o motorista foi pelo trajeto eficiente em vez de dar 3 voltas na cidade.",
+    "interviewPitch": "Medimos acurácia de tool-calling e número de passos para otimizar latência e custo de agentes.",
+    "weekNumber": 12,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-34",
+    "term": "vLLM & PagedAttention",
+    "simpleMeaning": "Motor industrial para servir modelos locais para dezenas de usuários simultâneos sem travar a fila.",
+    "analogy": "Trocar um táxi individual (Ollama) por um metrô de alta capacidade (vLLM).",
+    "interviewPitch": "Usamos vLLM com continuous batching e gestão eficiente de KV cache para serving multiusuário.",
+    "weekNumber": 13,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-35",
+    "term": "Quantização (FP8, AWQ, GGUF)",
+    "simpleMeaning": "Reduzir a precisão numérica dos pesos de um modelo para caber em GPUs menores mantendo quase a mesma qualidade.",
+    "analogy": "Comprimir uma foto gigante mantendo nitidez a olho nu.",
+    "interviewPitch": "Quantização viabiliza inferência privada com menor CAPEX de GPU e maior throughput.",
+    "weekNumber": 13,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-36",
+    "term": "Destilação & QLoRA",
+    "simpleMeaning": "Usar exemplos perfeitos de um modelo grande para ajustar barato um modelo pequeno (7B–14B) com adaptadores leves.",
+    "analogy": "Chef estrelado treinando um cozinheiro rápido usando um caderno fino de anotações (LoRA).",
+    "interviewPitch": "Combinamos destilação via traces curados e QLoRA para obter SLMs rápidos, privados e econômicos.",
+    "weekNumber": 15,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-37",
+    "term": "TCO & Break-Even",
+    "simpleMeaning": "Conta total de custos (hardware, nuvem, operação) e ponto a partir do qual servidor próprio vence API por uso.",
+    "analogy": "Comparar chamar carro por app vs. comprar e manter carro próprio.",
+    "interviewPitch": "Modelamos TCO e ponto de equilíbrio antes de decidir entre API pay-per-token e GPU dedicada.",
+    "weekNumber": 16,
+    "phaseId": "fase-2"
+  },
+  {
+    "id": "term-38",
+    "term": "Private Endpoints & IAM",
+    "simpleMeaning": "Trafegar dados de IA em rede privada fechada usando identidades temporárias sem senhas coladas no código.",
+    "analogy": "Carro-forte em túnel exclusivo com crachá que expira à noite.",
+    "interviewPitch": "Implementamos Azure AI Foundry/AWS Bedrock em rede privada com identidades gerenciadas e menor privilégio.",
+    "weekNumber": 17,
+    "phaseId": "fase-3"
+  },
+  {
+    "id": "term-39",
+    "term": "IaC (Terraform / Bicep) & KMS",
+    "simpleMeaning": "Descrever servidores em código versionado e criptografar dados com chave controlada pela própria empresa.",
+    "analogy": "Planta CNC reproduzível + cofre cuja chave pertence exclusivamente ao cliente.",
+    "interviewPitch": "Versionamos infraestrutura em IaC com alertas de budget e criptografia CMK/KMS para auditoria.",
+    "weekNumber": 18,
+    "phaseId": "fase-3"
+  },
+  {
+    "id": "term-40",
+    "term": "Red Teaming (Promptfoo / Garak)",
+    "simpleMeaning": "Simular ataques reais (OWASP / MITRE ATLAS) contra o próprio sistema antes de colocar no ar.",
+    "analogy": "Crash test com bonecos antes de liberar o carro para o mercado.",
+    "interviewPitch": "Executamos red teaming automatizado pré-produção comprovando mitigação de falhas críticas.",
+    "weekNumber": 19,
+    "phaseId": "fase-3"
+  },
+  {
+    "id": "term-41",
+    "term": "Defesa em Profundidade (Guardrails)",
+    "simpleMeaning": "Proteger a IA em múltiplas camadas (entrada, banco, sandbox de ferramentas e saída).",
+    "analogy": "Banco com porta giratória, segurança, câmera, senha e cofre.",
+    "interviewPitch": "Aplicamos defesa em profundidade para que nenhuma falha isolada resulte em exfiltração de dados.",
+    "weekNumber": 20,
+    "phaseId": "fase-3"
+  },
+  {
+    "id": "term-42",
+    "term": "ISO/IEC 42001 & NIST AI RMF",
+    "simpleMeaning": "Padrões globais para governar, mapear, medir e gerenciar riscos de IA de forma auditável.",
+    "analogy": "ISO 9001 da Inteligência Artificial + manual de voo corporativo.",
+    "interviewPitch": "Alinhamos o ciclo de vida de IA à ISO 42001 e ao NIST AI RMF com Go-Live Gate formal.",
+    "weekNumber": 21,
+    "phaseId": "fase-4"
+  },
+  {
+    "id": "term-43",
+    "term": "Shadow AI & Build vs. Buy",
+    "simpleMeaning": "Combater uso escondido de IA pessoal com política clara + decidir racionalmente entre comprar pronto ou construir.",
+    "analogy": "Criar faixa de pedestre segura e comprar o básico pronto focando energia no diferencial.",
+    "interviewPitch": "Reduzimos Shadow AI via política clara e priorizamos capital com matriz objetiva Build vs. Buy.",
+    "weekNumber": 22,
+    "phaseId": "fase-4"
+  },
+  {
+    "id": "term-44",
+    "term": "Business Case (Payback & ROI)",
+    "simpleMeaning": "Provar em reais quanto o projeto custa no ano, em quantos meses se paga e qual o retorno líquido gerado.",
+    "analogy": "Mostrar que gastar R$ 80 mil gera R$ 240 mil de economia/receita no ano (payback em 4 meses).",
+    "interviewPitch": "Estruturamos iniciativas de IA com baseline mensurável, TCO realista, payback e ROI auditável.",
+    "weekNumber": 23,
+    "phaseId": "fase-4"
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "F01",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 01",
+    "title": "Introducing Contextual Retrieval (Anthropic)",
+    "type": "Artigo Técnico",
+    "url": "https://www.anthropic.com/news/contextual-retrieval",
+    "notebookLmTip": "Importar URL ou Imprimir -> Salvar como PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F02",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 01",
+    "title": "Documentação Oficial pgvector (HNSW, IVFFlat, Hybrid)",
+    "type": "Documentação",
+    "url": "https://github.com/pgvector/pgvector",
+    "notebookLmTip": "Copiar README.md (raw) como texto/MD ou URL",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F03",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 01",
+    "title": "Docling — Parsing Estruturado de PDFs & Tabelas",
+    "type": "Documentação / Paper",
+    "url": "https://github.com/docling-project/docling",
+    "notebookLmTip": "Importar README ou baixar 'Docling Technical Report' (PDF) no arXiv",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F04",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 01",
+    "title": "Sentence-Transformers: Retrieve & Re-Rank (Cross-Encoders)",
+    "type": "Documentação",
+    "url": "https://www.sbert.net/examples/applications/retrieve_rerank/README.html",
+    "notebookLmTip": "Salvar página como PDF e subir no NotebookLM",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F05",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 01",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "type": "Paper (PDF)",
+    "url": "https://arxiv.org/abs/2307.03172",
+    "notebookLmTip": "Baixar PDF oficial no arXiv e fazer upload direto",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F06",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 02",
+    "title": "PostgreSQL: Row Security Policies (RLS)",
+    "type": "Documentação Oficial",
+    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "notebookLmTip": "HTML limpo: colar URL diretamente no NotebookLM",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F07",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 02",
+    "title": "OWASP Top 10 for LLM Applications (Versão Oficial PDF)",
+    "type": "Guia de Segurança",
+    "url": "https://genai.owasp.org",
+    "notebookLmTip": "Baixar PDF oficial no site e subir (melhor que URL)",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F08",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 02",
+    "title": "Qdrant Concepts: Filtering & Multitenancy (Teoria)",
+    "type": "Documentação",
+    "url": "https://qdrant.tech/documentation/",
+    "notebookLmTip": "Salvar páginas de Filtering e Multitenancy em PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F09",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 03",
+    "title": "Your AI Product Needs Evals (Hamel Husain)",
+    "type": "Artigo de Referência",
+    "url": "https://hamel.dev/blog/posts/evals/",
+    "notebookLmTip": "Texto limpo: importar URL ou salvar PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F10",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 03",
+    "title": "Evaluating the Effectiveness of LLM-Evaluators (Eugene Yan)",
+    "type": "Artigo de Referência",
+    "url": "https://eugeneyan.com/writing/llm-evaluators/",
+    "notebookLmTip": "Texto limpo: importar URL ou salvar PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F11",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 03",
+    "title": "RAGAS: Automated Evaluation of RAG (Paper & Docs)",
+    "type": "Paper / Docs",
+    "url": "https://arxiv.org/abs/2309.15217 | https://docs.ragas.io",
+    "notebookLmTip": "Subir PDF do arXiv + exportar páginas de métricas em PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F12",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 03",
+    "title": "DeepEval — Evals Integrados ao pytest e CI/CD",
+    "type": "Repositório / Docs",
+    "url": "https://github.com/confident-ai/deepeval",
+    "notebookLmTip": "Importar README em Markdown ou docs selecionadas em PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F13",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 04",
+    "title": "Langfuse Docs (Self-Hosting, Tracing, Scores & Costs)",
+    "type": "Documentação",
+    "url": "https://langfuse.com/docs",
+    "notebookLmTip": "Exportar guias de Self-Hosting, Tracing e Scores como PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F14",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 04",
+    "title": "OpenTelemetry GenAI Semantic Conventions",
+    "type": "Especificação",
+    "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+    "notebookLmTip": "Salvar páginas principais da spec como PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F15",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 04",
+    "title": "ADR GitHub (Templates Nygard e MADR) & AWS ADR Guide",
+    "type": "Guia Arquitetural",
+    "url": "https://adr.github.io",
+    "notebookLmTip": "Importar página principal e template MADR (.md)",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F16",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 06",
+    "title": "Microsoft Presidio — Detecção e Anonimização de PII",
+    "type": "Documentação",
+    "url": "https://microsoft.github.io/presidio/",
+    "notebookLmTip": "Salvar páginas de Analyzer/Anonymizer em PDF",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F17",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 01-08",
+    "title": "Livro: AI Engineering (Chip Huyen, O'Reilly)",
+    "type": "Livro (Estudo Externo)",
+    "url": "O'Reilly / Amazon (estudo fora do NLM)",
+    "notebookLmTip": "Subir no NotebookLM apenas seus resumos próprios por capítulo",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F18",
+    "phase": "Fase 1: RAG, RBAC & Evals",
+    "week": "Sem 07",
+    "title": "Livro: Designing Data-Intensive Applications (M. Kleppmann)",
+    "type": "Livro (Estudo Externo)",
+    "url": "O'Reilly (capítulos de confiabilidade e sistemas distribuídos)",
+    "notebookLmTip": "Subir apenas anotações pessoais em Markdown",
+    "suggestedNotebook": "Caderno 1: RAG, RBAC & Evals"
+  },
+  {
+    "id": "F19",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 09",
+    "title": "Building Effective Agents (Anthropic Engineering)",
+    "type": "Artigo de Referência",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "notebookLmTip": "Importar URL ou salvar como PDF",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F20",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 09-10",
+    "title": "LangGraph Docs (State, Persistence, Human-in-the-Loop)",
+    "type": "Documentação",
+    "url": "https://langchain-ai.github.io/langgraph/",
+    "notebookLmTip": "Exportar guias conceituais (Persistence, Interrupts, Multi-Agent) em PDF",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F21",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 10",
+    "title": "Temporal — Conceitos de Durable Execution",
+    "type": "Documentação",
+    "url": "https://docs.temporal.io",
+    "notebookLmTip": "Salvar páginas conceituais de Workflows e Activities em PDF",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F22",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 11",
+    "title": "Model Context Protocol (MCP) — Especificação Oficial",
+    "type": "Especificação",
+    "url": "https://modelcontextprotocol.io",
+    "notebookLmTip": "Exportar Architecture, Tools, Security e Python SDK em PDF",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F23",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 13",
+    "title": "vLLM Docs & Paper PagedAttention (Kwon et al.)",
+    "type": "Docs / Paper PDF",
+    "url": "https://docs.vllm.ai | https://arxiv.org/abs/2309.06180",
+    "notebookLmTip": "Subir PDF do arXiv + páginas de quantização/benchmarks em PDF",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F24",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 14-15",
+    "title": "Paper QLoRA (Dettmers et al.) & Hugging Face PEFT/TRL",
+    "type": "Paper PDF / Docs",
+    "url": "https://arxiv.org/abs/2305.14314 | https://huggingface.co/docs/peft",
+    "notebookLmTip": "Baixar PDF do QLoRA no arXiv + guias práticos do Unsloth/PEFT",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F25",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 09-16",
+    "title": "DeepLearning.AI Short Courses (Advanced RAG & Agents)",
+    "type": "Cursos Curtos Grátis",
+    "url": "https://www.deeplearning.ai/short-courses/",
+    "notebookLmTip": "Estudar na plataforma e importar suas notas/códigos em Markdown",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F26",
+    "phase": "Fase 2: Agentes, Serving & Fine-Tuning",
+    "week": "Sem 09-16",
+    "title": "Canal AI Engineer (Palestras Summit / World's Fair)",
+    "type": "YouTube",
+    "url": "https://www.youtube.com/@aiDotEngineer",
+    "notebookLmTip": "Colar URL de palestras específicas (Hamel Husain, Jason Liu, Shreya Shankar)",
+    "suggestedNotebook": "Caderno 2: Agentes, MCP & Serving"
+  },
+  {
+    "id": "F27",
+    "phase": "Fase 3: Cloud Enterprise & Segurança",
+    "week": "Sem 17-18",
+    "title": "Microsoft Learn: Azure AI Engineer (AI-102) & AI Foundry",
+    "type": "Trilha Oficial",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
+    "notebookLmTip": "Exportar módulos de segurança/rede privada em PDF para revisão",
+    "suggestedNotebook": "Caderno 3: Cloud Enterprise & OWASP"
+  },
+  {
+    "id": "F28",
+    "phase": "Fase 3: Cloud Enterprise & Segurança",
+    "week": "Sem 17-18",
+    "title": "AWS Bedrock Security & Well-Architected Generative AI Lens",
+    "type": "Whitepaper / Docs",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/",
+    "notebookLmTip": "Baixar PDF oficial do Well-Architected GenAI Lens e subir",
+    "suggestedNotebook": "Caderno 3: Cloud Enterprise & OWASP"
+  },
+  {
+    "id": "F29",
+    "phase": "Fase 3: Cloud Enterprise & Segurança",
+    "week": "Sem 19",
+    "title": "MITRE ATLAS — Adversarial Threat Landscape for AI Systems",
+    "type": "Framework Segurança",
+    "url": "https://atlas.mitre.org",
+    "notebookLmTip": "Importar táticas/técnicas principais em PDF ou resumo estruturado",
+    "suggestedNotebook": "Caderno 3: Cloud Enterprise & OWASP"
+  },
+  {
+    "id": "F30",
+    "phase": "Fase 3: Cloud Enterprise & Segurança",
+    "week": "Sem 19-20",
+    "title": "Promptfoo Red Teaming & Garak (LLM Vulnerability Scanner)",
+    "type": "Ferramenta / Docs",
+    "url": "https://www.promptfoo.dev/docs/red-team/ | https://github.com/NVIDIA/garak",
+    "notebookLmTip": "Salvar guia de Red Teaming em PDF e README do Garak em MD",
+    "suggestedNotebook": "Caderno 3: Cloud Enterprise & OWASP"
+  },
+  {
+    "id": "F31",
+    "phase": "Fase 4: Governança, FinOps & Certificação",
+    "week": "Sem 21",
+    "title": "NIST AI Risk Management Framework (AI RMF 1.0 + GenAI Profile)",
+    "type": "Framework Oficial PDF",
+    "url": "https://airc.nist.gov",
+    "notebookLmTip": "Baixar os PDFs oficiais gratuitos (AI RMF 1.0 e NIST AI 600-1)",
+    "suggestedNotebook": "Caderno 4: Governança ISO 42001 & ROI"
+  },
+  {
+    "id": "F32",
+    "phase": "Fase 4: Governança, FinOps & Certificação",
+    "week": "Sem 21",
+    "title": "ISO/IEC 42001 — Guias de Implementação AIMS (Visão Geral)",
+    "type": "Norma / Guias",
+    "url": "https://www.iso.org/standard/81230.html",
+    "notebookLmTip": "Subir whitepapers públicos de implementação AIMS e mapeamento ISO vs. NIST",
+    "suggestedNotebook": "Caderno 4: Governança ISO 42001 & ROI"
+  },
+  {
+    "id": "F33",
+    "phase": "Fase 4: Governança, FinOps & Certificação",
+    "week": "Sem 22-23",
+    "title": "FinOps Foundation — FinOps for AI Overview",
+    "type": "Guia Executivo",
+    "url": "https://www.finops.org",
+    "notebookLmTip": "Importar artigos públicos sobre alocação de custo e TCO de IA em PDF",
+    "suggestedNotebook": "Caderno 4: Governança ISO 42001 & ROI"
+  }
+]

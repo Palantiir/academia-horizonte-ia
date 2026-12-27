@@ -1,0 +1,92 @@
+[
+  {
+    "id": "fase-1",
+    "number": 1,
+    "name": "Fase 1: RAG Corporativo, RBAC, Evals e Observabilidade",
+    "shortName": "RAG, RBAC & Evals",
+    "period": "Meses 1 e 2 (Semanas 01 a 08)",
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "totalHours": 72,
+    "objective": "Construir a versão v1.0 do Projeto-Âncora: motor de RAG corporativo com busca híbrida, isolamento RBAC/RLS no banco, suíte automatizada de Evals, observabilidade FinOps no Langfuse, cache semântico, DLP/LGPD, testes de carga e CI/CD.",
+    "accentColor": "#2C5E6B",
+    "deliverables": [
+      "Motor RAG com Busca Híbrida + Reranking + RLS/RBAC",
+      "Suíte de 50–100 Evals (Recall@5, MRR, Faithfulness) + Langfuse",
+      "ADR #01 + Vídeo Demo 90s + Release v1.0 com DLP e CI/CD"
+    ]
+  },
+  {
+    "id": "fase-2",
+    "number": 2,
+    "name": "Fase 2: Agentes Duráveis, MCP, Serving e Fine-Tuning",
+    "shortName": "Agentes, Serving & Fine-Tuning",
+    "period": "Meses 3 e 4 (Semanas 09 a 16)",
+    "weeks": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "totalHours": 72,
+    "objective": "Evoluir para agentes baseados em grafos de estado (LangGraph) com aprovação humana (HITL) e kill switch, padronizar ferramentas via MCP, dominar serving concorrente (vLLM) e treinar SLMs especializados com QLoRA provando break-even financeiro.",
+    "accentColor": "#3B3263",
+    "deliverables": [
+      "Agente Durável com HITL + Servidor MCP + 20 Trajectory Evals",
+      "Benchmark vLLM sob concorrência + Fine-Tuning QLoRA (SLM 7B–14B)",
+      "ADR #02 (API vs. SLM Próprio) + Release v2.0"
+    ]
+  },
+  {
+    "id": "fase-3",
+    "number": 3,
+    "name": "Fase 3: Cloud Enterprise Privada e Segurança Ofensiva",
+    "shortName": "Cloud Enterprise & Segurança",
+    "period": "Mês 5 (Semanas 17 a 20)",
+    "weeks": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "totalHours": 36,
+    "objective": "Dominar arquitetura zero-trust em nuvem corporativa (Azure AI Foundry ou AWS Bedrock, Private Endpoints, IAM, KMS, IaC) e segurança ofensiva (OWASP Top 10 for LLM, MITRE ATLAS, Red Teaming com Promptfoo/Garak e Defesa em Profundidade).",
+    "accentColor": "#1B2A4A",
+    "deliverables": [
+      "Diagrama de Arquitetura Enterprise Privada + Código IaC (Terraform/Bicep)",
+      "Relatório Executivo de Red Teaming (Antes vs. Depois — 0% falhas críticas)"
+    ]
+  },
+  {
+    "id": "fase-4",
+    "number": 4,
+    "name": "Fase 4: Governança Auditável, FinOps e Certificação",
+    "shortName": "Governança, FinOps & Certificação",
+    "period": "Mês 6 (Semanas 21 a 24)",
+    "weeks": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "totalHours": 36,
+    "objective": "Consolidar governança auditável (ISO/IEC 42001, NIST AI RMF, Go-Live Gate), combater Shadow AI com Política de Uso e Matriz Build vs. Buy, montar Business Case (TCO/Payback/ROI), conquistar certificação de peso e posicionar portfólio para R$ 22k–37k+.",
+    "accentColor": "#0F766E",
+    "deliverables": [
+      "Kit Executivo de Governança (Política de IA, Matriz de Risco, System Card, Build vs. Buy)",
+      "Business Case 12 meses (TCO/Payback/ROI) + Certificação + Portfólio Executivo vFinal"
+    ]
+  }
+]

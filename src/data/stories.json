@@ -1,0 +1,637 @@
+[
+  {
+    "id": "cap-01",
+    "chapterNumber": 1,
+    "chapterLabel": "Cap. 01",
+    "weekNumber": 1,
+    "phaseId": "fase-1",
+    "title": "O Caos dos Manuais e o Nascimento da Busca Dupla",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Lucas acabou de entrar como Gestor de IA na Empresa Horizonte, uma distribuidora de materiais com 80 funcionários. No primeiro dia, o vendedor Rafael reclamou: 'Lucas, temos 300 PDFs de tabelas, manuais e regras. Joguei tudo num chat de IA, mas ele inventa preços e nunca acha o código da peça ALU-902!'.",
+      "Lucas investigou e viu dois erros clássicos: primeiro, jogar texto demais de uma vez fazia a IA ignorar o meio das páginas (Lost in the Middle); segundo, o sistema antigo cortava os PDFs sem respeitar tabelas (chunking ingênuo) e buscava só por significado parecido (busca vetorial), errando códigos exatos.",
+      "Solução do Lucas: ele leu os PDFs preservando cada tabela (parsing estruturado), colocou uma etiqueta de contexto em cada pedaço (Contextual Retrieval), juntou busca por significado com busca por palavra exata (busca híbrida com BM25 e RRF) e colocou um revisor atento no final (reranking). No dia seguinte, Rafael digitou 'ALU-902' e a tabela certa saltou na tela em menos de 1 segundo."
+    ],
+    "analogy": "É como organizar uma biblioteca: você não rasga páginas soltas; coloca etiquetas nas fichas, procura tanto por assunto (vetorial) quanto pelo código da etiqueta (BM25) e pede ao bibliotecário experiente escolher os 3 melhores livros (reranking).",
+    "keyTerms": [
+      "RAG",
+      "Lost in the Middle",
+      "Chunking",
+      "Parsing Estruturado",
+      "Contextual Retrieval",
+      "Busca Vetorial",
+      "BM25 (Lexical)",
+      "Busca Híbrida",
+      "RRF",
+      "Reranking",
+      "HNSW"
+    ]
+  },
+  {
+    "id": "cap-02",
+    "chapterNumber": 2,
+    "chapterLabel": "Cap. 02",
+    "weekNumber": 2,
+    "phaseId": "fase-1",
+    "title": "O Susto do Salário da Diretoria e o Cadeado no Banco",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Na segunda semana, Carla, do Jurídico, entrou na sala pálida: 'Lucas, se a IA lê todos os arquivos da empresa, o que impede um estagiário de perguntar qual é o salário da Dona Marta ou a margem secreta do contrato da Obra X?'.",
+      "Um colega sugeriu: 'É só escrever no comando da IA para não contar segredos!'. Lucas balançou a cabeça: 'Nunca! Qualquer pessoa pode enganar a IA com uma frase esperta (prompt injection)'.",
+      "Em vez de confiar na 'educação' da IA, Lucas deu um crachá digital para cada cargo (token JWT com RBAC: Operações, Comercial e Diretoria) e instalou trancas linha por linha direto no banco de dados (Row-Level Security / RLS no PostgreSQL), filtrando antes mesmo da busca acontecer (pre-filtering). Depois, chamou Carla para assistir a 10 testes automáticos de invasão (pytest): todos bloqueados. Carla respirou aliviada e aprovou o projeto."
+    ],
+    "analogy": "Você não deixa o cofre aberto com um bilhete 'não mexa' (system prompt). Você tranca a porta do cofre com chave de cargo (RLS no banco) antes de qualquer pessoa entrar na sala.",
+    "keyTerms": [
+      "Prompt Injection",
+      "RBAC",
+      "Token JWT",
+      "Row-Level Security (RLS)",
+      "Pre-filtering vs. Post-filtering",
+      "OWASP LLM Top 10"
+    ]
+  },
+  {
+    "id": "cap-03",
+    "chapterNumber": 3,
+    "chapterLabel": "Cap. 03",
+    "weekNumber": 3,
+    "phaseId": "fase-1",
+    "title": "O Dia em que o Sistema 'Piorou' Sem Ninguém Perceber",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Na Semana 3, Lucas trocou um detalhe no texto de instrução da IA achando que tinha melhorado tudo. Dois dias depois, Rafael avisou que a IA tinha começado a inventar prazos de entrega quando não achava a resposta nos manuais.",
+      "Lucas percebeu que testar 3 perguntas na mão era voar no escuro. Ele montou uma prova oficial com 80 perguntas reais da empresa — incluindo 15 pegadinhas sem resposta para garantir que a IA soubesse dizer 'não sei' (Golden Dataset com taxa de abstenção). Depois criou um corretor automático (LLM-as-a-judge) que dá nota tanto para o buscador (Recall@5 e MRR) quanto para a honestidade da resposta (Faithfulness).",
+      "Agora, antes de qualquer mudança, Lucas digita um único comando ('make eval') e sabe em 2 minutos, com nota na mão, se a versão nova realmente venceu a antiga."
+    ],
+    "analogy": "É como o simulado oficial da autoescola: você não acha que está dirigindo melhor; você faz a mesma prova padronizada e compara a nota exata antes e depois.",
+    "keyTerms": [
+      "Evals",
+      "Golden Dataset",
+      "Recall@K",
+      "MRR",
+      "Faithfulness (Fidelidade)",
+      "Taxa de Abstenção",
+      "LLM-as-a-judge",
+      "RAGAS / DeepEval"
+    ]
+  },
+  {
+    "id": "cap-04",
+    "chapterNumber": 4,
+    "chapterLabel": "Cap. 04",
+    "weekNumber": 4,
+    "phaseId": "fase-1",
+    "title": "A Reunião com a Dona Marta: Quanto Custa e Está Rápido?",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "No fim do primeiro mês, Dona Marta (a CEO) chamou Lucas: 'O time adorou, mas eu tenho 3 perguntas de dona de empresa: quanto isso custa por usuário? Por que às vezes demora? E por que você escolheu essa arquitetura?'.",
+      "Lucas não gaguejou. Ele abriu um painel de monitoramento em tempo real (Langfuse com traces e spans) que mostrava cada etapa cronometrada (TTFT e p95), o gasto exato em centavos por departamento (FinOps de IA) e as notas de qualidade lado a lado.",
+      "Para fechar, entregou uma folha elegante de 2 páginas explicando as escolhas técnicas, os custos e as alternativas descartadas (ADR #01) e rodou um vídeo curto de 90 segundos. Dona Marta sorriu: 'Finalmente alguém de tecnologia que fala a língua do negócio'."
+    ],
+    "analogy": "O painel de observabilidade é a caixa-preta do avião + o extrato bancário da operação; o ADR é a ata clara que justifica o investimento para a diretoria.",
+    "keyTerms": [
+      "Observabilidade",
+      "Trace & Span",
+      "OpenTelemetry",
+      "TTFT",
+      "p50/p95",
+      "FinOps de IA",
+      "ADR (Architecture Decision Record)"
+    ]
+  },
+  {
+    "id": "cap-05",
+    "chapterNumber": 5,
+    "chapterLabel": "Cap. 05",
+    "weekNumber": 5,
+    "phaseId": "fase-1",
+    "title": "A Conta da API Assustou — e Lucas Cortou 60% do Gasto",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "No Mês 2, a empresa inteira começou a usar o assistente. A fatura da API dobrou! Olhando o painel do Langfuse, Lucas descobriu um padrão curioso: 40% das perguntas eram quase idênticas ('qual o CNPJ da filial?', 'como pedir reembolso?') e perguntas super simples estavam indo para o modelo mais caro do mercado.",
+      "Lucas criou duas travas de economia: uma memória rápida separada por nível de acesso para responder perguntas repetidas sem pagar de novo (Cache Semântico isolado por RBAC) e um porteiro inteligente (Roteamento de Modelos) que manda tarefas simples para um modelo econômico/local e reserva o modelo caro só para análises difíceis. A conta caiu mais da metade sem perder 1 ponto na nota dos evals."
+    ],
+    "analogy": "Não faz sentido ir de caminhão gigante (modelo frontier) buscar um pão na esquina quando uma moto econômica (modelo pequeno) resolve igual — e se já tem o pão na mesa (cache), nem precisa sair de casa.",
+    "keyTerms": [
+      "Cache Semântico",
+      "Isolamento por Tenant/RBAC",
+      "Model Routing (Roteamento)",
+      "Custo por 1.000 queries"
+    ]
+  },
+  {
+    "id": "cap-06",
+    "chapterNumber": 6,
+    "chapterLabel": "Cap. 06",
+    "weekNumber": 6,
+    "phaseId": "fase-1",
+    "title": "O CPF no Meio do Chat e o Escudo da LGPD",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Um dia, um atendente colou uma ficha inteira de cliente no chat — com nome completo, CPF, telefone e endereço — pedindo para a IA resumir a cobrança. Carla, do Jurídico, ligou o alerta vermelho: 'Esses dados pessoais (PII) não podem sair crus para servidores de fora!'.",
+      "Lucas instalou um filtro automático no meio do caminho (Middleware DLP com Microsoft Presidio adaptado ao Brasil). Antes de qualquer texto sair da empresa ou ser gravado nos logs, o sistema troca automaticamente o CPF e o nome por etiquetas seguras como '<CPF_1>' e '<CLIENTE_1>' (anonimização/pseudonimização). A IA resolve o texto sem nunca ver os dados reais, e só na tela do funcionário autorizado as informações voltam ao lugar."
+    ],
+    "analogy": "É como colocar tarjas pretas nos nomes e CPFs de um processo antes de pedir opinião a um consultor externo.",
+    "keyTerms": [
+      "LGPD",
+      "PII (Dados Pessoais)",
+      "DLP (Data Loss Prevention)",
+      "Pseudonimização Reversível",
+      "Microsoft Presidio"
+    ]
+  },
+  {
+    "id": "cap-07",
+    "chapterNumber": 7,
+    "chapterLabel": "Cap. 07",
+    "weekNumber": 7,
+    "phaseId": "fase-1",
+    "title": "Segunda-Feira às 9h: Quando 50 Pessoas Clicaram Juntas",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Na segunda-feira de fechamento do mês, 50 pessoas abriram o sistema juntas às 9h. O servidor travou e, para piorar, a API externa ficou fora do ar por 15 minutos. O time comercial parou.",
+      "Lucas aprendeu a lição na hora: ajustou a API para atender sem travar a fila (async/await e pool de conexões no banco), instalou um 'gerador de emergência' que tenta de novo e desvia automaticamente para uma IA reserva quando a principal cai (retry exponencial, circuit breaker e fallback), e simulou 50 usuários robôs clicando sem parar (teste de carga com k6) até provar erro abaixo de 1%."
+    ],
+    "analogy": "Um hospital sério testa o gerador antes de faltar luz e engenheiros testam a ponte com caminhões de areia antes de abrir o trânsito.",
+    "keyTerms": [
+      "Async/Await",
+      "Connection Pooling",
+      "Rate Limit",
+      "Retry com Jitter",
+      "Circuit Breaker",
+      "Fallback",
+      "Teste de Carga (k6/Locust)",
+      "SLA/SLO"
+    ]
+  },
+  {
+    "id": "cap-08",
+    "chapterNumber": 8,
+    "chapterLabel": "Cap. 08",
+    "weekNumber": 8,
+    "phaseId": "fase-1",
+    "title": "A Esteira da Fábrica e a Versão 1.0 Oficial",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Um estagiário de TI ajudou Lucas a ajustar um arquivo, mas sem querer quebrou uma regra de segurança. Antes que aquilo chegasse aos funcionários, o portão automático que Lucas tinha montado no GitHub (CI/CD com Quality Gates) rodou os testes de invasão (RBAC), o filtro de CPF (DLP) e uma amostra dos evals — e travou a publicação na hora com um sinal vermelho.",
+      "Com tudo verde e blindado, Lucas lançou oficialmente a Release v1.0 da Empresa Horizonte e escreveu um post técnico no LinkedIn contando os aprendizados reais — e recebeu 3 mensagens de diretores de outras empresas naquela semana."
+    ],
+    "analogy": "É o controle de qualidade no fim da linha de montagem: nenhum carro sai da fábrica se falhar no teste de freio.",
+    "keyTerms": [
+      "CI/CD para IA",
+      "Quality Gates",
+      "Regressão Silenciosa",
+      "Release v1.0"
+    ]
+  },
+  {
+    "id": "cap-09",
+    "chapterNumber": 9,
+    "chapterLabel": "Cap. 09",
+    "weekNumber": 9,
+    "phaseId": "fase-2",
+    "title": "Da IA que Só Responde para o Agente que Executa",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "No Mês 3, Rafael pediu um passo além: 'Lucas, o assistente já acha o preço, mas eu ainda tenho que calcular desconto, checar estoque e montar o rascunho da proposta na mão'.",
+      "Lucas sabia que dar liberdade total para uma IA pode fazê-la entrar em parafuso gastando dinheiro à toa (loop infinito). Então construiu um agente em formato de mapa controlado passo a passo (grafo de estados no LangGraph), com limite máximo de passos e salvando o progresso no banco a cada etapa (checkpoints persistentes). Se a luz cair no meio, ele retoma exatamente da casa onde parou."
+    ],
+    "analogy": "Um fluxo fixo é uma receita de bolo; um agente com grafo de estados é um jogo de tabuleiro onde cada jogada é gravada e tem limite de rodadas.",
+    "keyTerms": [
+      "Workflow Determinístico vs. Agente",
+      "Grafo de Estados (LangGraph)",
+      "Checkpoints",
+      "Limite de Iterações"
+    ]
+  },
+  {
+    "id": "cap-10",
+    "chapterNumber": 10,
+    "chapterLabel": "Cap. 10",
+    "weekNumber": 10,
+    "phaseId": "fase-2",
+    "title": "O Botão de Pausa Antes de Enviar para o Cliente",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "O novo agente estava incrível, mas Dona Marta fez a pergunta certa: 'E se ele calcular um desconto errado e mandar o e-mail para o cliente sozinho?'.",
+      "Lucas dividiu as ações em duas gavetas: consultar estoque e montar rascunho o agente faz livre; enviar e-mail externo ou alterar pedido ele PAUSA automaticamente e pede aprovação de um humano (Human-in-the-Loop / HITL), mesmo que o gerente só responda no dia seguinte (execução durável). E instalou um botão vermelho geral (Kill Switch) mais um registro imutável de quem aprovou cada ação."
+    ],
+    "analogy": "O piloto automático guia o avião com precisão, mas quem aperta o botão de manobra crítica é o comandante — e existe sempre um disjuntor de emergência.",
+    "keyTerms": [
+      "Human-in-the-Loop (HITL)",
+      "Execução Durável (Temporal)",
+      "Aprovação em Duas Camadas",
+      "Kill Switch",
+      "Trilha de Auditoria"
+    ]
+  },
+  {
+    "id": "cap-11",
+    "chapterNumber": 11,
+    "chapterLabel": "Cap. 11",
+    "weekNumber": 11,
+    "phaseId": "fase-2",
+    "title": "O 'USB-C' da Empresa: Conectando ERP, CRM e Estoque",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Logo o Financeiro e o Estoque também quiseram ligar o agente nos sistemas deles. Criar um código sob medida diferente para cada ferramenta ia virar um pesadelo de manutenção.",
+      "Lucas adotou o padrão universal de conexão de ferramentas para IA (MCP — Model Context Protocol). Criou um servidor MCP padronizado expondo 3 funções seguras e validadas (consulta RAG com RBAC, cálculo de KPI e abertura de chamado). Agora qualquer agente novo da empresa se conecta nele em minutos, como plugar um cabo USB-C."
+    ],
+    "analogy": "Em vez de ter 10 carregadores diferentes embolados na gaveta, você adota uma única tomada universal (USB-C) que funciona em tudo.",
+    "keyTerms": [
+      "MCP (Model Context Protocol)",
+      "MCP Server / Client",
+      "JSON Schema",
+      "Escopo de Autorização"
+    ]
+  },
+  {
+    "id": "cap-12",
+    "chapterNumber": 12,
+    "chapterLabel": "Cap. 12",
+    "weekNumber": 12,
+    "phaseId": "fase-2",
+    "title": "Memória de Elefante e Avaliando o Caminho do Agente",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Lucas percebeu que o agente esquecia que o Cliente Silva sempre pede entrega só às quintas-feiras — e às vezes chamava 4 ferramentas desnecessárias antes de achar a certa.",
+      "Ele organizou a memória do agente em 3 camadas (curto prazo da conversa, episódica do cliente e semântica dos manuais) e criou 20 testes automáticos que avaliam não só a resposta final, mas se o agente escolheu as ferramentas certas no menor número de passos (Trajectory Evals)."
+    ],
+    "analogy": "Se o entregador chegou no endereço certo, mas deu 3 voltas na cidade gastando gasolina à toa, o trajeto precisa de nota baixa para melhorar.",
+    "keyTerms": [
+      "Memória Curto Prazo / Episódica / Semântica",
+      "Multi-Agentes (Supervisor / Handoffs)",
+      "Trajectory Evals"
+    ]
+  },
+  {
+    "id": "cap-13",
+    "chapterNumber": 13,
+    "chapterLabel": "Cap. 13",
+    "weekNumber": 13,
+    "phaseId": "fase-2",
+    "title": "Do Carro Particular ao Metrô: Rodando IA Própria em Escala",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "No Mês 4, um cliente gigante do setor público exigiu: 'Nosso contrato não deixa nenhum texto sair para APIs externas. A IA tem que rodar em servidor próprio!'.",
+      "Lucas testou rodar o modelo local simples (Ollama) para 30 usuários ao mesmo tempo e viu a fila travar. Trocou para um motor industrial de alta concorrência (vLLM com Continuous Batching e PagedAttention), compactou o modelo sem perder qualidade (quantização) e calculou direitinho a memória de vídeo necessária (VRAM para pesos + KV Cache). O servidor começou a atender 30 pessoas juntas com fluidez."
+    ],
+    "analogy": "Ollama é um carro de passeio ótimo para 1 motorista; vLLM é um metrô projetado para levar dezenas de passageiros simultâneos sem engarrafar.",
+    "keyTerms": [
+      "vLLM",
+      "PagedAttention",
+      "Continuous Batching",
+      "KV Cache",
+      "Quantização (FP8, AWQ, GGUF)",
+      "Throughput"
+    ]
+  },
+  {
+    "id": "cap-14",
+    "chapterNumber": 14,
+    "chapterLabel": "Cap. 14",
+    "weekNumber": 14,
+    "phaseId": "fase-2",
+    "title": "O Chef Estrelado Ensinando o Cozinheiro Rápido",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "No servidor próprio, o modelo pequeno (8B) ainda errava o formato rígido de extração de dados de notas fiscais que o modelo gigante da nuvem acertava de olhos fechados.",
+      "Lucas lembrou da regra de ouro: não se faz ajuste fino (Fine-Tuning) para ensinar preço novo (isso é RAG), mas SIM para ensinar uma habilidade repetitiva e formato estrito. Ele pegou 400 exemplos perfeitos salvos no Langfuse, limpou duplicatas, validou cada linha (curadoria de dataset) e preparou o treino para o modelo pequeno aprender com o grande (Destilação de Conhecimento)."
+    ],
+    "analogy": "O chef caro cria 400 pratos modelo perfeitos; depois o cozinheiro rápido treina naquelas receitas até entregar igual por uma fração do preço.",
+    "keyTerms": [
+      "Fine-Tuning vs. RAG",
+      "Destilação de Conhecimento",
+      "SLM (Small Language Model)",
+      "Curadoria de Dataset (JSONL)"
+    ]
+  },
+  {
+    "id": "cap-15",
+    "chapterNumber": 15,
+    "chapterLabel": "Cap. 15",
+    "weekNumber": 15,
+    "phaseId": "fase-2",
+    "title": "Colando 'Post-its' Inteligentes no Modelo (QLoRA)",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Treinar um modelo inteiro do zero custaria uma fortuna. Lucas alugou uma placa de vídeo na nuvem por poucas horas e aplicou ajuste leve em camadas compactadas (QLoRA com Unsloth/PEFT), cuidando para não exagerar nas repetições e fazer o modelo 'decorar' a prova (Overfitting).",
+      "Quando rodou o 'make eval' comparando os resultados, o modelo pequeno ajustado saltou de 68% para 94% de acerto na extração de notas — empatando com o gigante da API, rodando 4x mais rápido e 100% dentro de casa."
+    ],
+    "analogy": "Em vez de reimprimir uma enciclopédia inteira, você cola um caderno fino de anotações práticas (adaptador LoRA) especializado no trabalho da empresa.",
+    "keyTerms": [
+      "LoRA",
+      "QLoRA",
+      "Rank (r) & Epochs",
+      "Overfitting",
+      "Catastrophic Forgetting",
+      "PEFT / Unsloth"
+    ]
+  },
+  {
+    "id": "cap-16",
+    "chapterNumber": 16,
+    "chapterLabel": "Cap. 16",
+    "weekNumber": 16,
+    "phaseId": "fase-2",
+    "title": "A Conta do CFO e o Lançamento da Versão 2.0",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "O diretor financeiro perguntou: 'Então vamos desligar todas as APIs e comprar servidores para tudo?'. Lucas mostrou a planilha de ponto de equilíbrio (Break-Even / TCO): para tarefas de alto volume diário e sigilo extremo, o servidor próprio com o modelo ajustado se pagava rápido; para perguntas raras e super complexas, pagar API por uso continuava mais barato porque não pagava GPU ociosa de madrugada.",
+      "Lucas registrou tudo no ADR #02 e fechou a Release v2.0 da plataforma."
+    ],
+    "analogy": "Comprar carro próprio (GPU dedicada) compensa para quem roda muito todo dia; para poucas corridas no mês, chamar aplicativo (API por token) sai muito mais barato.",
+    "keyTerms": [
+      "Break-Even",
+      "TCO (Total Cost of Ownership)",
+      "Pay-per-token vs. GPU Dedicada",
+      "ADR #02",
+      "Release v2.0"
+    ]
+  },
+  {
+    "id": "cap-17",
+    "chapterNumber": 17,
+    "chapterLabel": "Cap. 17",
+    "weekNumber": 17,
+    "phaseId": "fase-3",
+    "title": "Entrando na Liga Grande: Nuvem Privada Sem Internet Aberta",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "No Mês 5, a Empresa Horizonte foi comprada por um grupo industrial grande. O time de Segurança Corporativa (InfoSec) chegou com uma lista dura: 'Aqui nada trafega pela internet pública e não aceitamos chaves de API coladas no código!'.",
+      "Lucas já estava preparado: desenhou a arquitetura dentro da nuvem corporativa privada (Azure AI Foundry ou AWS Bedrock) usando túneis fechados (VPC / VNet e Private Endpoints) e identidades temporárias com permissão mínima (IAM / Managed Identities). O time de InfoSec olhou o diagrama e aprovou na primeira reunião."
+    ],
+    "analogy": "Trocar a internet aberta por Private Endpoints é sair da estrada pública para um túnel blindado exclusivo da empresa.",
+    "keyTerms": [
+      "Azure AI Foundry",
+      "AWS Bedrock",
+      "VPC / VNet",
+      "Private Endpoints",
+      "IAM / Menor Privilégio",
+      "Managed Identity"
+    ]
+  },
+  {
+    "id": "cap-18",
+    "chapterNumber": 18,
+    "chapterLabel": "Cap. 18",
+    "weekNumber": 18,
+    "phaseId": "fase-3",
+    "title": "Cofre de Chaves e Servidores por Receita de Código",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Na auditoria seguinte, pediram garantias de que ninguém perderia o controle dos custos nem das senhas se alguém saísse da equipe. Lucas colocou todos os segredos em cofre digital (Key Vault / Secrets Manager), ativou criptografia com chave própria da empresa (CMK/KMS) e trocou configurações manuais por código versionado (Infraestrutura como Código — Terraform/Bicep) com alarmes de limite de orçamento (50%, 80%, 100%)."
+    ],
+    "analogy": "Infraestrutura como Código é a planta CNC da fábrica: se precisar reconstruir tudo do zero em outro lugar, você aperta um botão e sai idêntico sem erro humano.",
+    "keyTerms": [
+      "KMS / CMK (Chave Gerenciada)",
+      "Key Vault / Secrets Manager",
+      "IaC (Terraform / Bicep)",
+      "CAPEX vs. OPEX",
+      "Cloud Budgets"
+    ]
+  },
+  {
+    "id": "cap-19",
+    "chapterNumber": 19,
+    "chapterLabel": "Cap. 19",
+    "weekNumber": 19,
+    "phaseId": "fase-3",
+    "title": "O Dia em que Lucas Atacou o Próprio Sistema",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Antes de liberar a IA para todas as filiais, Lucas quis testar se um atacante conseguiria derrubá-la. Ele descobriu um golpe traiçoeiro: esconder um comando invisível no rodapé de um PDF de fornecedor para manipular o RAG (Prompt Injection Indireto).",
+      "Usando robôs de ataque controlado (Red Teaming automatizado com Promptfoo e Garak, baseado no OWASP e MITRE ATLAS), disparou dezenas de golpes simulados, anotou todas as brechas e classificou o que era Crítico, Alto e Médio."
+    ],
+    "analogy": "Red Teaming é fazer o teste de colisão (crash test) com bonecos dentro da fábrica para descobrir onde o carro precisa de reforço antes de ir para a rua.",
+    "keyTerms": [
+      "Red Teaming",
+      "Prompt Injection Indireto",
+      "Data Poisoning",
+      "Excessive Agency",
+      "MITRE ATLAS",
+      "Promptfoo / Garak"
+    ]
+  },
+  {
+    "id": "cap-20",
+    "chapterNumber": 20,
+    "chapterLabel": "Cap. 20",
+    "weekNumber": 20,
+    "phaseId": "fase-3",
+    "title": "A Cebola Blindada: Provando 0% de Falhas Críticas",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Lucas reforçou a segurança em camadas (Defesa em Profundidade): filtro na entrada, RBAC no banco, ferramentas rodando isoladas sem acesso livre à internet (Sandboxing / bloqueio de egress) e filtro na saída (Guardrails).",
+      "Rodou exatamente os mesmos ataques de novo: todas as falhas críticas caíram para 0%. Transformou o 'antes e depois' em um Relatório Executivo de Segurança que encantou o CISO e rendeu seu 3º grande artigo no LinkedIn."
+    ],
+    "analogy": "Segurança em camadas é igual a uma cebola ou a um banco: porta giratória, câmera, guarda, senha e cofre — uma camada protege a outra.",
+    "keyTerms": [
+      "Defesa em Profundidade",
+      "Input/Output Guardrails",
+      "Sandboxing",
+      "Bloqueio de Egress",
+      "Relatório Executivo de Red Teaming"
+    ]
+  },
+  {
+    "id": "cap-21",
+    "chapterNumber": 21,
+    "chapterLabel": "Cap. 21",
+    "weekNumber": 21,
+    "phaseId": "fase-4",
+    "title": "As Regras do Jogo: ISO 42001, NIST e a 'Bula' da IA",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "No último mês, o conselho do grupo quis certificar que o uso de IA seguiria padrões internacionais. Lucas mapeou tudo o que já havia construído nas regras globais de gestão de IA (ISO/IEC 42001 e NIST AI RMF: Governar, Mapear, Medir e Gerenciar).",
+      "Criou a 'bula de remédio' de cada sistema de IA (AI System Card e Matriz de Risco) e um Checklist de 1 página para liberar qualquer novidade em produção (Go-Live Gate). O jurídico e a auditoria aplaudiram."
+    ],
+    "analogy": "Se a ISO 9001 garante qualidade na fábrica, a ISO 42001 garante responsabilidade na IA — e o Go-Live Gate é o checklist do piloto antes de decolar.",
+    "keyTerms": [
+      "ISO/IEC 42001 (AIMS)",
+      "NIST AI RMF 1.0",
+      "AI System Card",
+      "Matriz de Risco",
+      "Go-Live Gate"
+    ]
+  },
+  {
+    "id": "cap-22",
+    "chapterNumber": 22,
+    "chapterLabel": "Cap. 22",
+    "weekNumber": 22,
+    "phaseId": "fase-4",
+    "title": "Fim do 'Shadow AI' e a Equipe Virando Fã da Tecnologia",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Lucas descobriu que metade do Marketing ainda colava textos internos em contas pessoais gratuitas de IA (Shadow AI) e que metade das vendas tinha medo de ser substituída.",
+      "Em vez de só proibir, publicou uma Política de Uso em semáforo (Verde/Amarelo/Vermelho), criou uma matriz clara para decidir quando comprar ferramenta pronta e quando construir em casa (Build vs. Buy) e montou um Plano de Adoção de 90 dias escolhendo 5 colegas entusiastas ('campeões internos') para ajudar o time a eliminar primeiro as tarefas mais chatas."
+    ],
+    "analogy": "Em vez de punir quem atravessa fora da faixa, construa uma faixa segura, iluminada e mais rápida — e tire primeiro o trabalho braçal que ninguém gosta.",
+    "keyTerms": [
+      "Shadow AI",
+      "Política de Uso Aceitável",
+      "Matriz Build vs. Buy",
+      "Change Management (Gestão de Mudança)"
+    ]
+  },
+  {
+    "id": "cap-23",
+    "chapterNumber": 23,
+    "chapterLabel": "Cap. 23",
+    "weekNumber": 23,
+    "phaseId": "fase-4",
+    "title": "A Conta de Retorno (ROI) e a Revisão para o Selo Oficial",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Para aprovar o orçamento do ano seguinte, Lucas montou o Business Case de 12 meses: somou todos os custos reais (TCO), mostrou que o projeto se pagava em 4 meses (Payback) e gerava retorno líquido expressivo em horas poupadas e ganho comercial (ROI). Em paralelo, fez dois simulados cronometrados da certificação oficial escolhida batendo acima de 85%."
+    ],
+    "analogy": "Tecnologia boa resolve problema; liderança de tecnologia prova em reais quanto o projeto custa, quando se paga e quanto traz de volta.",
+    "keyTerms": [
+      "Business Case",
+      "TCO",
+      "Payback",
+      "ROI",
+      "Domínios de Certificação (AI-102 / AWS / ISO 42001)"
+    ]
+  },
+  {
+    "id": "cap-24",
+    "chapterNumber": 24,
+    "chapterLabel": "Cap. 24",
+    "weekNumber": 24,
+    "phaseId": "fase-4",
+    "title": "De Iniciante a Líder de IA Auditável",
+    "characters": [
+      "Lucas (Gestor de IA)",
+      "Dona Marta (CEO)",
+      "Rafael (Comercial)",
+      "Carla (Jurídico/LGPD)"
+    ],
+    "paragraphs": [
+      "Seis meses depois daquela primeira reclamação do vendedor Rafael, Lucas olhou para trás: não era mais alguém que 'só sabia mexer em prompts'. Ele tinha certificação oficial, um sistema real documentado (v2.0), 2 ADRs, relatório de segurança ofensiva, pacote de governança e domínio completo do negócio.",
+      "Quando recebeu convites para posições de Head e Gerente Sênior de IA na faixa de R$ 22 mil a R$ 37 mil+, percebeu que a entrevista nem parecia prova: era só contar, com segurança e números reais, a história do que ele mesmo construiu."
+    ],
+    "analogy": "Quem estuda construindo e documentando não decora respostas para entrevista — apenas apresenta o que já domina na prática.",
+    "keyTerms": [
+      "Portfólio Executivo",
+      "Entrevista Técnica & Executiva",
+      "Posicionamento Sênior (Head / Gerente de IA)"
+    ]
+  }
+]
